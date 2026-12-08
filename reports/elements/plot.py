@@ -75,6 +75,17 @@ class Band(Mark):
 
 
 @dataclass
+class VLine(Mark):
+    """A vertical line at x across the whole axis."""
+    x: float
+    style: str = ""
+
+    def to_tex(self) -> str:
+        x = coord(self.x)
+        return rf"\draw[{self.style}] ({{axis cs:{x},0}}|-{{rel axis cs:0,0}}) -- ({{axis cs:{x},0}}|-{{rel axis cs:0,1}});"
+
+
+@dataclass
 class Text(Mark):
     x: float
     y: float

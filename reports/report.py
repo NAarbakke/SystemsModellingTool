@@ -8,12 +8,14 @@ from dataclasses import dataclass
 from datetime import date
 from functools import cached_property
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from jinja2 import Environment, FileSystemLoader
 
-from interface.api.serialise import engine_summary, snapshot
-from interface.gui.dashboard_view import EngineView, Snapshot
 from reports.elements.element import Element
+
+if TYPE_CHECKING:     # engine reports only; the generic Report / Section do not need the engine models
+    from interface.gui.dashboard_view import EngineView, Snapshot
 
 TEMPLATES = Path(__file__).parent / "templates"
 
@@ -34,12 +36,12 @@ class Case:
     `point` and `engine` are the dashboard's ready-to-draw data (interface/api/serialise.py), so the report paints
     exactly what the dashboard paints."""
     key: str
-    view: EngineView
+    view: "EngineView"
     values: dict
-    snap: Snapshot
+    snap: "Snapshot"
 
     @classmethod
-    def evaluate(cls, key: str, view: EngineView, values: dict) -> "Case":
+    def evaluate(cls, key: str, view: "EngineView", values: dict) -> "Case":
         values = view.defaults | values
         try:
             snap = view.evaluate(values)
@@ -51,10 +53,12 @@ class Case:
 
     @cached_property
     def point(self) -> dict:
+        from interface.api.serialise import snapshot
         return snapshot(self.view, self.snap)
 
     @cached_property
     def engine(self) -> dict:
+        from interface.api.serialise import engine_summary
         return engine_summary(self.key, self.key, self.view)
 
 

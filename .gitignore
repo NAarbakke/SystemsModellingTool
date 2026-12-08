@@ -56,9 +56,7 @@ node_modules/
 # Generated reports
 reports/output/
 
-# Logs and simulation results (placeholder .gitkeep files stay tracked)
-logs/*
-!logs/.gitkeep
+# Simulation results (placeholder .gitkeep files stay tracked)
 systems/**/results/*
 !systems/**/results/.gitkeep
 
