@@ -2,8 +2,8 @@
 Flow quantities against station, one panel per quantity (the dashboard's PANELS), total and static together.
 The x axis is the axial position, so spacing follows the engine and the panels line up with the cross-section.
 """
-from reports.elements.plot import ABOVE, Axis, Figure, GroupPlot, Line
-from reports.latex import FIELD_SYMBOLS, escape
+from tools.reports.elements.plot import ABOVE, Axis, Figure, GroupPlot, Line
+from tools.reports.latex import FIELD_SYMBOLS, escape
 
 STYLES = {
     "total": "color=total, thick, mark=*, mark size=1.6pt",

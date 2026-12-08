@@ -27,11 +27,12 @@ specifications/     Per-vehicle spec/parameter sets (e.g. SKYF/)
 analysis/           Studies: trajectory, stability, detection, combustion, range, ...
 environment/        Atmosphere models and physical constants
 properties/         Shared fluid, material and propellant property data
-tools/              Integrators (RK4, forward Euler), conversions, data import, database IO
+tools/              Integrators (RK4, forward Euler), conversions, data import, database IO,
+                      report writing (reports/: LaTeX + pgfplots elements)
 verifier/           Simulation/model verification tooling
 graphics/           Engine layout geometry (to scale) for the dashboard
-interface/          FastAPI server (api/) and the React dashboard (gui/react/)
-reports/            PDF engineering reports (LaTeX + pgfplots)
+interface/          FastAPI server (api/), the React dashboard (gui/react/), engine PDF reports (reports/)
+studies/            Studies, each with its own report (e.g. liquid_propellant/)
 documentation/      Architecture, conventions, theory and guides;
                       requirements.txt; workflow/ task notes (todo.md, lessons.md)
 ```
@@ -68,8 +69,8 @@ One operating point in the terminal, performance and station tables:
 Inputs default to the SKYF specification (`specifications/SKYF/`); the flight
 condition is altitude and airspeed, with temperature and pressure from the ISA.
 The TUI (`python -m interface.tui.reports_app`) shows the same tables live and
-builds PDF reports. Studies live in `analysis/`, e.g.
-`.venv\Scripts\python -m analysis.heat_transfer.evaluate_coolants`.
+builds PDF reports. Studies live in `studies/`, each with its report, e.g.
+`.venv\Scripts\python -m studies.liquid_propellant.study`; analysis methods in `analysis/`.
 
 Engine dashboards (a to-scale engine drawing with flow plots underneath, live
 inputs) are a web site in `interface/gui/react/` (React +
@@ -89,8 +90,8 @@ PDF engine reports (design point, station flow state, compressor, off-design swe
 LaTeX with pgfplots figures; they need TeX Live (`latexmk`, `xelatex`) on PATH:
 
 ```
-.venv\Scripts\python -m reports.build                      # -> reports/output/conventional.pdf
-.venv\Scripts\python -m reports.build --set M_0=0.7 --sweep M_0 T_tet
+.venv\Scripts\python -m interface.reports.build            # -> interface/reports/output/conventional.pdf
+.venv\Scripts\python -m interface.reports.build --set M_0=0.7 --sweep M_0 T_tet
 ```
 
 The same reports from a terminal UI (`.venv\Scripts\python -m interface.tui.reports_app`) or the

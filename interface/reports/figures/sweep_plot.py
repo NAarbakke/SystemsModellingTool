@@ -2,9 +2,9 @@
 Performance against the swept input, one panel per output, design point marked.
 """
 from interface.gui.dashboard_view import KPIS
-from reports.elements.plot import ABOVE, Axis, Figure, GroupPlot, Line
-from reports.latex import escape, in_sentence, split_unit
-from reports.sweep import Sweep
+from tools.reports.elements.plot import ABOVE, Axis, Figure, GroupPlot, Line
+from tools.reports.latex import escape, in_sentence, split_unit
+from interface.reports.sweep import Sweep
 
 
 def kpi_label(key: str) -> str:

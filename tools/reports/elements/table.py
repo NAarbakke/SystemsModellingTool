@@ -3,7 +3,7 @@ A numbered table in booktabs style. Cells arrive as LaTeX.
 """
 from dataclasses import dataclass, field
 
-from reports.elements.element import Element
+from tools.reports.elements.element import Element
 
 
 @dataclass

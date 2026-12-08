@@ -3,7 +3,7 @@ Rocket performance against O/F, one panel per quantity, one line per chemistry a
 Optima marked on the objective's panel; the engine's published O/F drawn as a vertical line on every panel.
 """
 from analysis.combustion.find_optimal_OF import OFSweep, OFStudy, OptimalOF, bulk_density
-from reports.elements.plot import ABOVE, Axis, Figure, GroupPlot, Line, VLine
+from tools.reports.elements.plot import ABOVE, Axis, Figure, GroupPlot, Line, VLine
 
 # (result attribute or function of (result, study), y label, SI -> display scale)
 PANELS = [

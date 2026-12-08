@@ -1,7 +1,7 @@
 """
 Terminal front end for the PDF reports: pick an engine, edit the design point (live performance and station tables,
 the same numbers as the CLI - interface/tables.py), choose the sweeps, build. The report itself comes from
-reports/build.py, same as the CLI and the web API.
+interface/reports/build.py, same as the CLI and the web API.
 
 Run from the repo root:  .venv/Scripts/python -m interface.tui.reports_app
 """
@@ -19,8 +19,8 @@ from textual.widgets import Button, DataTable, Footer, Header, Input, Label, Ric
 from interface.gui.dashboard_view import EngineView
 from interface.gui.engines import ENGINES
 from interface.tables import performance_rows, station_header, station_rows
-from reports.build import DEFAULT_POINTS, DEFAULT_SWEEPS, OUTPUT, build_report
-from reports.report import ReportError
+from interface.reports.build import DEFAULT_POINTS, DEFAULT_SWEEPS, OUTPUT, build_report
+from tools.reports.report import ReportError
 
 
 def _numeric_inputs(view: EngineView):

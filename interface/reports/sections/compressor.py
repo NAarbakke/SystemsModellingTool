@@ -1,11 +1,12 @@
 """
 The axial compressor as sized at the design point: stages and annulus.
 """
-from reports.elements.element import Element, Raw
-from reports.elements.table import Group, Table
-from reports.figures.compressor_annulus import compressor_annulus
-from reports.latex import num
-from reports.report import Case, Section
+from tools.reports.elements.element import Element, Raw
+from tools.reports.elements.table import Group, Table
+from interface.reports.figures.compressor_annulus import compressor_annulus
+from tools.reports.latex import num
+from interface.reports.case import Case
+from tools.reports.report import Section
 
 
 class Compressor(Section):

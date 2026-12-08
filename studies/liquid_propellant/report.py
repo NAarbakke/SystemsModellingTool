@@ -2,9 +2,9 @@
 The liquid-propellant mixture-ratio report: operating point, optima and curves against O/F, assembled from sections.
 """
 from analysis.combustion.find_optimal_OF import OFStudy, OFSweep, OptimalOF
-from reports.latex import escape, num
-from reports.report import Report
-from reports.sections.of_study import OperatingPoint, OptimalMixtureRatio
+from tools.reports.latex import escape, num
+from tools.reports.report import Report
+from studies.liquid_propellant.sections.of_study import OperatingPoint, OptimalMixtureRatio
 from subsystems.propulsion.liquid_rockets.liquid_rocket_engine_specs import LiquidRocketEngineSpecs
 
 AUTHOR = "Systems Modelling Tool"

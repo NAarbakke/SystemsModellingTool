@@ -1,11 +1,12 @@
 """
 The flow state at every station: as a table and as plots along the engine.
 """
-from reports.elements.element import Element, Raw
-from reports.elements.table import Group, Table
-from reports.figures.station_plots import station_plots
-from reports.latex import FIELD_SYMBOLS, escape, num
-from reports.report import Case, Section
+from tools.reports.elements.element import Element, Raw
+from tools.reports.elements.table import Group, Table
+from interface.reports.figures.station_plots import station_plots
+from tools.reports.latex import FIELD_SYMBOLS, escape, num
+from interface.reports.case import Case
+from tools.reports.report import Section
 
 
 class StationResults(Section):

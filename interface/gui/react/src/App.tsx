@@ -201,7 +201,7 @@ function Legend({ TtRange }: { TtRange: [number, number] }) {
   )
 }
 
-/* Typesets the PDF report (reports/) for the current inputs and downloads it; takes ~15-30 s */
+/* Typesets the PDF report (interface/reports/) for the current inputs and downloads it; takes ~15-30 s */
 function ExportReport({ engine, values, disabled, onError }: {
   engine: string; values: Record<string, Value>; disabled: boolean; onError: (e: string) => void
 }) {

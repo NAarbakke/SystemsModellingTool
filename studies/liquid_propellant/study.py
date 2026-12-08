@@ -2,16 +2,16 @@
 Liquid propellant study: optimal O/F of the Dnepr first-stage engine (RD-263, N2O4/UDMH) with NASA CEA.
 
 Sweeps O/F at the published chamber pressure, finds the optimum for shifting-equilibrium and frozen-at-throat
-chemistry, prints the result and writes a PDF report with the curves (reports/output/liquid_propellant_study.pdf).
+chemistry, prints the result and writes a PDF report with the curves (studies/liquid_propellant/output/liquid_propellant_study.pdf).
 
-Run from the repo root: .venv/bin/python -m studies.liquid_propellant_study
+Run from the repo root: .venv/bin/python -m studies.liquid_propellant.study
 """
 from pathlib import Path
 
 from analysis.combustion.cea.rocket_cea import RocketCEA
 from analysis.combustion.find_optimal_OF import OBJECTIVES, OFStudy
 from environment.constants import P_atm_0
-from reports.propellant_report import of_study_report
+from studies.liquid_propellant.report import of_study_report
 from systems.propulsion.liquid_rocket_engines.RD_263 import RD_263
 
 engine = RD_263
@@ -19,7 +19,7 @@ OBJECTIVE = "Isp"                           # Isp | Isp_vac | c_star | rho_Isp
 CHEMISTRIES = ["equilibrium", "frozen_throat"]
 P_amb = P_atm_0                             # First stage: delivered Isp at sea level [Pa]
 OF_min, OF_max, n_points = 1.0, 5.0, 81
-PDF = Path("reports/output/liquid_propellant_study.pdf")
+PDF = Path(__file__).parent / "output" / "liquid_propellant_study.pdf"
 
 
 #---- Nozzle area ratio: published if known, else implied by the published sea-level and vacuum Isp ----#

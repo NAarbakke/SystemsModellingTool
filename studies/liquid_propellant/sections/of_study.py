@@ -2,11 +2,11 @@
 Optimal mixture ratio of one engine: operating point, optima per chemistry assumption, curves against O/F.
 """
 from analysis.combustion.find_optimal_OF import OBJECTIVES, OFStudy, OFSweep, OptimalOF
-from reports.elements.element import Element, Raw
-from reports.elements.table import Group, Table
-from reports.figures.of_curves import NAMES, of_curves
-from reports.latex import escape, num
-from reports.report import Section
+from tools.reports.elements.element import Element, Raw
+from tools.reports.elements.table import Group, Table
+from studies.liquid_propellant.figures.of_curves import NAMES, of_curves
+from tools.reports.latex import escape, num
+from tools.reports.report import Section
 from subsystems.propulsion.liquid_rockets.liquid_rocket_engine_specs import LiquidRocketEngineSpecs
 
 

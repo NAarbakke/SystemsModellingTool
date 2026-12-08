@@ -1,11 +1,12 @@
 """
 The engine as modelled: its component chain, the stations between components and the cross-section.
 """
-from reports.elements.element import Element, Raw
-from reports.elements.table import Group, Table
-from reports.figures.engine_section import engine_section
-from reports.latex import escape, num
-from reports.report import Case, Section
+from tools.reports.elements.element import Element, Raw
+from tools.reports.elements.table import Group, Table
+from interface.reports.figures.engine_section import engine_section
+from tools.reports.latex import escape, num
+from interface.reports.case import Case
+from tools.reports.report import Section
 
 
 class EngineModel(Section):

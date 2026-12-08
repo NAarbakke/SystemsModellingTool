@@ -1,10 +1,11 @@
 """
 The design point: every input (flagging those changed from the vehicle specification) and the performance.
 """
-from reports.elements.element import Element, Raw
-from reports.elements.table import Group, Table
-from reports.latex import escape, num, split_unit
-from reports.report import Case, Section
+from tools.reports.elements.element import Element, Raw
+from tools.reports.elements.table import Group, Table
+from tools.reports.latex import escape, num, split_unit
+from interface.reports.case import Case
+from tools.reports.report import Section
 
 
 class DesignPoint(Section):

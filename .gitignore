@@ -54,7 +54,8 @@ desktop.ini
 node_modules/
 
 # Generated reports
-reports/output/
+interface/reports/output/
+studies/*/output/
 
 # Simulation results (placeholder .gitkeep files stay tracked)
 systems/**/results/*

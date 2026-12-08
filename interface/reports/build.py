@@ -2,9 +2,9 @@
 Build an engine report as PDF - one function for every front end (CLI below, TUI, web API).
 
 Run from the repo root:
-    .venv/Scripts/python -m reports.build
-    .venv/Scripts/python -m reports.build --engine conventional --set PR=4 --sweep PR T_tet
-Writes reports/output/<engine>.pdf (LaTeX sources and logs in reports/output/<engine>_build/).
+    .venv/Scripts/python -m interface.reports.build
+    .venv/Scripts/python -m interface.reports.build --engine conventional --set PR=4 --sweep PR T_tet
+Writes interface/reports/output/<engine>.pdf (LaTeX sources and logs in interface/reports/output/<engine>_build/).
 """
 import argparse
 import sys
@@ -12,8 +12,9 @@ import time
 from pathlib import Path
 
 from interface.gui.engines import ENGINES
-from reports.engine_report import engine_report
-from reports.report import Case, ReportError
+from interface.reports.engine_report import engine_report
+from interface.reports.case import Case
+from tools.reports.report import ReportError
 
 OUTPUT = Path(__file__).parent / "output"
 DEFAULT_SWEEPS = ["PR"]
@@ -44,7 +45,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--set", action="append", default=[], metavar="KEY=VALUE", help="design-point input")
     parser.add_argument("--sweep", nargs="*", default=DEFAULT_SWEEPS, metavar="KEY", help="inputs to sweep (none: no sweep)")
     parser.add_argument("--points", type=int, default=DEFAULT_POINTS, help="points per sweep")
-    parser.add_argument("--out", type=Path, help="PDF path (default reports/output/<engine>.pdf)")
+    parser.add_argument("--out", type=Path, help="PDF path (default interface/reports/output/<engine>.pdf)")
     args = parser.parse_args(argv)
 
     start = time.perf_counter()

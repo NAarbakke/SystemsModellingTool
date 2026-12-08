@@ -89,9 +89,11 @@ Conventions: @documentation/codebase/conventions.md
 - Engine layout geometry (no drawing) is in `graphics/`; shared engine-view types, plot panels and tiles in `interface/gui/dashboard_view.py`. No plotting libraries: the dashboard and the PDF reports are the only places things are drawn.
 
 # Reports
-- `reports/`: PDF engineering reports, LaTeX (xelatex via latexmk, TeX Live) + pgfplots, Jinja2 shell template. Run `.venv/Scripts/python -m reports.build`.
-- Built like the models: `Report` (system) <- `Section`s (subsystems, `reports/sections/`) <- elements (`Table`, `Figure`/`Axis`/marks in `reports/elements/`). Figures in `reports/figures/` paint the dashboard's ready-to-draw data (`serialise.py`); no geometry decided there.
-- Three front ends, one function (`reports.build.build_report`): CLI `python -m reports.build`, TUI `python -m interface.tui.reports_app` (Textual), and `POST /api/engines/{id}/report` behind the dashboard's "Export report" button.
+- Report machinery (generic) is in `tools/reports/`: LaTeX (xelatex via latexmk, TeX Live) + pgfplots, Jinja2 shell template, `Report`/`Section`, elements (`Table`, `Figure`/`Axis`/marks). It imports nothing outside `tools/`.
+- Built like the models: `Report` (system) <- `Section`s (subsystems) <- elements. Each report's own sections/figures live with what it reports on.
+- Engine report: `interface/reports/` (`Case`, sections, figures painting the dashboard's ready-to-draw data from `serialise.py`; no geometry decided there). Run `.venv/Scripts/python -m interface.reports.build`.
+- Study reports: next to the study, e.g. `studies/liquid_propellant/{study.py, report.py, sections/, figures/}`; PDFs in the study's `output/`.
+- Three front ends, one function (`interface.reports.build.build_report`): CLI `python -m interface.reports.build`, TUI `python -m interface.tui.reports_app` (Textual), and `POST /api/engines/{id}/report` behind the dashboard's "Export report" button.
 
 
 # Purpose

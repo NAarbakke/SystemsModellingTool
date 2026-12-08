@@ -5,8 +5,8 @@ Coordinates arrive in the data's own units; LaTeX does the painting.
 import math
 from dataclasses import dataclass, field
 
-from reports.elements.element import Element
-from reports.latex import coord
+from tools.reports.elements.element import Element
+from tools.reports.latex import coord
 
 
 ABOVE = "{at={(0,1.03)}, anchor=south west, legend columns=-1, /tikz/every even column/.append style={column sep=0.6em}}"   # legend over the frame, clear of the data

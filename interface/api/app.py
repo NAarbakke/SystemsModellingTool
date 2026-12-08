@@ -17,8 +17,8 @@ from pydantic import BaseModel
 
 from interface.api.serialise import engine_summary, snapshot
 from interface.gui.engines import ENGINES
-from reports.build import DEFAULT_POINTS, DEFAULT_SWEEPS, build_report
-from reports.report import ReportError
+from interface.reports.build import DEFAULT_POINTS, DEFAULT_SWEEPS, build_report
+from tools.reports.report import ReportError
 
 SITE = Path(__file__).parent.parent / "gui" / "react" / "dist"
 
@@ -55,7 +55,7 @@ class ReportRequest(BaseModel):
 
 @app.post("/api/engines/{engine}/report", response_class=Response, responses={200: {"content": {"application/pdf": {}}}})
 def report(engine: str, request: ReportRequest) -> Response:
-    """The PDF engineering report for one design point (reports/), built fresh; takes ~15-30 s."""
+    """The PDF engineering report for one design point (interface/reports/), built fresh; takes ~15-30 s."""
     if engine not in ENGINES:
         raise HTTPException(404, f"Unknown engine '{engine}'. Known: {', '.join(ENGINES)}")
     with tempfile.TemporaryDirectory() as work:       # one folder per request: builds can run side by side

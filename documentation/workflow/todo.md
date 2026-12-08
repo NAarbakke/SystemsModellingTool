@@ -33,22 +33,22 @@ studies/solid_propellant/study.py   <- studies/solid_propellant_study.py (empty 
 ```
 
 ## Plan
-- [ ] 0. Commit the current uncommitted work first (you, or me on request) so the moves show up as clean renames
-- [ ] 1. Move the files: `git mv` for tracked files, `mv` for untracked ones (`of_curves.py`, `propellant_report.py`,
+- [x] 0. Commit the current uncommitted work first (you, or me on request) so the moves show up as clean renames
+- [x] 1. Move the files: `git mv` for tracked files, `mv` for untracked ones (`of_curves.py`, `propellant_report.py`,
       `of_study.py`, `studies/`); delete `reports/output/` (generated) and the `__pycache__` folders
-- [ ] 2. Split `Case` out of `tools/reports/report.py` into `interface/reports/case.py`, together with its
+- [x] 2. Split `Case` out of `tools/reports/report.py` into `interface/reports/case.py`, together with its
       `TYPE_CHECKING` import of `EngineView`/`Snapshot`
-- [ ] 3. Rewrite imports:
+- [x] 3. Rewrite imports:
       - `reports.latex|report|elements.*` -> `tools.reports.*`
       - `reports.report.Case` -> `interface.reports.case.Case`
       - `reports.build|sweep|engine_report|sections.*|figures.*` (engine) -> `interface.reports.*`
       - `reports.propellant_report|sections.of_study|figures.of_curves` -> `studies.liquid_propellant.*`
       - Callers outside `reports/`: `interface/api/app.py`, `interface/tui/reports_app.py`, the study script
-- [ ] 4. Update paths: `OUTPUT` in `interface/reports/build.py`, `PDF` and run line in the study docstring,
+- [x] 4. Update paths: `OUTPUT` in `interface/reports/build.py`, `PDF` and run line in the study docstring,
       `.gitignore` (`interface/reports/output/`, `studies/*/output/`), docstrings that say `reports/...`
-- [ ] 5. Docs, kept brief: `CLAUDE.md` "Reports" section and the `README.md` tree + commands
+- [x] 5. Docs, kept brief: `CLAUDE.md` "Reports" section and the `README.md` tree + commands
       (`python -m interface.reports.build`, `python -m studies.liquid_propellant.study`)
-- [ ] 6. Verify:
+- [x] 6. Verify:
       - `grep -rn "from reports\.\|import reports\|reports/" --include=*.py .` finds nothing left
       - Every moved module imports (`python -c "import ..."` for each)
       - `tools/reports/` imports nothing outside `tools/` (grep)
@@ -57,11 +57,16 @@ studies/solid_propellant/study.py   <- studies/solid_propellant_study.py (empty 
         `specifications`) as before the move. Those are the open task below, not this one.
 
 ## Review
-(to fill in)
+- Done 2026-12-08. Prior work committed first (7e676b7, includes the deleted `logs/` and its `.gitignore` rules).
+- All moves recorded by git as renames; `reports/` is gone. `Case` now in `interface/reports/case.py`.
+- Verified: no `reports.` imports left; `tools/reports/` imports only stdlib, jinja2 and `tools.*`;
+  `python -m studies.liquid_propellant.study` builds `studies/liquid_propellant/output/liquid_propellant_study.pdf` (gitignored).
+- Engine-report modules that touch the engine models (`build`, `engine_report`, `sweep`, `off_design`, `nomenclature`,
+  `sweep_plot`, API, TUI) fail only on `subsystems.propulsion.motors`, the same error as before the move (open task below).
 
 ---
 
-# Fix broken imports after the restructuring (open, not started)
+# Fix broken imports after the restructuring (in progress)
 
 User (2026-12-07): fix broken imports. `subsystems/propulsion/motors/` and `specifications/` no longer exist; ~47 files
 still import from them (e.g. `graphics/core_layout.py`, `interface/gui/*_view.py`). Blocks the engine views, API,

@@ -2,10 +2,11 @@
 Symbols, subscripts and abbreviations used in the report.
 """
 from interface.gui.dashboard_view import PANELS
-from reports.elements.element import Element
-from reports.elements.table import Group, Table
-from reports.latex import FIELD_SYMBOLS, escape
-from reports.report import Case, Section
+from tools.reports.elements.element import Element
+from tools.reports.elements.table import Group, Table
+from tools.reports.latex import FIELD_SYMBOLS, escape
+from interface.reports.case import Case
+from tools.reports.report import Section
 
 PERFORMANCE_SYMBOLS = [
     (r"$A_e$", "Nozzle exit area", r"m$^2$"),

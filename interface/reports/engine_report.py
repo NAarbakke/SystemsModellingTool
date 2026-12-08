@@ -2,15 +2,16 @@
 The engine performance report: design point, flow state, compressor and off-design sweeps, assembled from sections.
 """
 from interface.gui.dashboard_view import KPIS
-from reports.latex import escape, in_sentence, num, split_unit
-from reports.report import Case, Report
-from reports.sections.compressor import Compressor
-from reports.sections.design_point import DesignPoint
-from reports.sections.engine_model import EngineModel
-from reports.sections.nomenclature import Nomenclature
-from reports.sections.off_design import OffDesign
-from reports.sections.station_results import StationResults
-from reports.sweep import run_sweep
+from tools.reports.latex import escape, in_sentence, num, split_unit
+from interface.reports.case import Case
+from tools.reports.report import Report
+from interface.reports.sections.compressor import Compressor
+from interface.reports.sections.design_point import DesignPoint
+from interface.reports.sections.engine_model import EngineModel
+from interface.reports.sections.nomenclature import Nomenclature
+from interface.reports.sections.off_design import OffDesign
+from interface.reports.sections.station_results import StationResults
+from interface.reports.sweep import run_sweep
 from specifications.SKYF.flight_state.cruise import cruise
 
 AUTHOR = "Systems Modelling Tool"

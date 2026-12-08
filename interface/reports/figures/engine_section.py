@@ -4,8 +4,8 @@ Half cross-section of the engine to scale, gas path shaded by total temperature.
 """
 import numpy as np
 
-from reports.elements.plot import Axis, Band, Figure, Line, Polygon, Text
-from reports.latex import escape
+from tools.reports.elements.plot import Axis, Band, Figure, Line, Polygon, Text
+from tools.reports.latex import escape
 
 SOLID_COLOURS = {"body": "body", "casing": "casing"}
 

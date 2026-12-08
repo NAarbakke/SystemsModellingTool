@@ -2,11 +2,12 @@
 Off-design performance: one figure per swept input.
 """
 from interface.gui.dashboard_view import KPIS
-from reports.elements.element import Element, Raw
-from reports.figures.sweep_plot import sweep_plot
-from reports.latex import escape, in_sentence, num, split_unit
-from reports.report import Case, Section
-from reports.sweep import Sweep
+from tools.reports.elements.element import Element, Raw
+from interface.reports.figures.sweep_plot import sweep_plot
+from tools.reports.latex import escape, in_sentence, num, split_unit
+from interface.reports.case import Case
+from tools.reports.report import Section
+from interface.reports.sweep import Sweep
 
 OUTPUTS = ["Thrust", "TSFC"]       # run_point() scalars plotted against each swept input
 

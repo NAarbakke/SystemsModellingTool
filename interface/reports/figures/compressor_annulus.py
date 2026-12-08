@@ -2,9 +2,9 @@
 Meridional (half) section of the axial compressor: annulus, blade rows and stage spans, x = 0 at the face.
 Paints the dashboard's compressor geometry (interface/api/serialise.py).
 """
-from reports.elements.plot import Axis, Figure, Line, Polygon, Text
-from reports.figures.engine_section import outline
-from reports.latex import escape
+from tools.reports.elements.plot import Axis, Figure, Line, Polygon, Text
+from interface.reports.figures.engine_section import outline
+from tools.reports.latex import escape
 
 
 def compressor_annulus(point: dict) -> Figure:

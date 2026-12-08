@@ -6,7 +6,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from interface.gui.dashboard_view import Input
-from reports.report import Case
+from interface.reports.case import Case
 
 
 @dataclass
