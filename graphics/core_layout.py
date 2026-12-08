@@ -12,9 +12,9 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from subsystems.propulsion.motors.components.compressors.axial_compressor_geometry import AxialCompressorGeometry
-from subsystems.propulsion.motors.components.compressors.axial_compressor_sizing import AxialCompressorSizing
-from subsystems.propulsion.motors.components.nozzles.convergent_nozzle_specs import ConvergentNozzleSpecs
+from subsystems.propulsion.shared_components.compressors.axial_compressor_geometry import AxialCompressorGeometry
+from subsystems.propulsion.shared_components.compressors.axial_compressor_sizing import AxialCompressorSizing
+from subsystems.propulsion.shared_components.nozzles.convergent_nozzle.convergent_nozzle_specs import ConvergentNozzleSpecs
 
 # Nominal dimensions - not modelled yet
 COMBUSTOR_LENGTH = 0.40     # [m]

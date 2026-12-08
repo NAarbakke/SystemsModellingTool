@@ -4,7 +4,7 @@ from dataclasses import dataclass
 @dataclass
 class AxialCompressorSpecs:
     """
-    No defaults: values come from a vehicle specification (e.g. specifications/SKYF/engine.py).
+    No defaults: values come from a vehicle specification (e.g. systems/missiles/SSC_X_9_SKYFALL/specifications/engine.py).
     The face velocity is set by exactly one of phi or M_face; the other is None.
     """
     PR: float           # [-]   total pressure ratio

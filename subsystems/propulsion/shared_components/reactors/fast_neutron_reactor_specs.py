@@ -4,7 +4,7 @@ from dataclasses import dataclass
 @dataclass
 class FastNeutronReactorSpecs:
     """
-    No defaults: values come from a vehicle specification (e.g. specifications/SKYF/engine.py).
+    No defaults: values come from a vehicle specification (e.g. systems/missiles/SSC_X_9_SKYFALL/specifications/engine.py).
     """
     T_tet: float                # [K]     target turbine entry temperature (air heated to this)
     PR_loss: float              # [-]     total pressure loss factor through core (Pt_out / Pt_in)

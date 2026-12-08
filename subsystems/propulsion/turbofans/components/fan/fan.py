@@ -1,10 +1,10 @@
 from dataclasses import replace
 
-from subsystems.propulsion.motors.components.base_component import Component
-from subsystems.propulsion.motors.helpers.gas_model import GasModel
-from subsystems.propulsion.motors.helpers.flow_state import FlowState
-from subsystems.propulsion.motors.helpers.total_to_static import static_from_mach
-from subsystems.propulsion.motors.components.compressors.fan_specs import FanSpecs
+from subsystems.propulsion.shared_components.base_component import Component
+from subsystems.propulsion.helpers.gas_model import GasModel
+from subsystems.propulsion.helpers.flow_state import FlowState
+from subsystems.propulsion.helpers.total_to_static import static_from_mach
+from subsystems.propulsion.turbofans.components.fan.fan_specs import FanSpecs
 import numpy as np
 
 

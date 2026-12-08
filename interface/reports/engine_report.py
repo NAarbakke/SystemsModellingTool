@@ -12,7 +12,7 @@ from interface.reports.sections.nomenclature import Nomenclature
 from interface.reports.sections.off_design import OffDesign
 from interface.reports.sections.station_results import StationResults
 from interface.reports.sweep import run_sweep
-from specifications.SKYF.flight_state.cruise import cruise
+from systems.missiles.SSC_X_9_SKYFALL.specifications.flight_state.cruise import cruise
 
 AUTHOR = "Systems Modelling Tool"
 

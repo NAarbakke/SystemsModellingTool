@@ -5,18 +5,18 @@ and how the chosen values go back into the specs. Engines build their sidebar fr
 from dataclasses import replace
 
 from interface.gui.dashboard_view import Input
-from subsystems.propulsion.coolants.possible_coolants import FLUIDS
-from subsystems.propulsion.motors.components.combustors.combustor_specs import CombustorSpecs
-from subsystems.propulsion.motors.components.compressors.annulus_type import AnnulusType
-from subsystems.propulsion.motors.components.compressors.axial_compressor_geometry import AxialCompressorGeometry
-from subsystems.propulsion.motors.components.compressors.axial_compressor_specs import AxialCompressorSpecs
-from subsystems.propulsion.motors.components.compressors.centrifugal_compressor_specs import CentrifugalCompressorSpecs
-from subsystems.propulsion.motors.components.compressors.fan_specs import FanSpecs
-from subsystems.propulsion.motors.components.heat_exchangers.heat_exchanger_specs import HeatExchangerSpecs
-from subsystems.propulsion.motors.components.inlets.subsonic_inlet_geometry import SubsonicInletGeometry
-from subsystems.propulsion.motors.components.inlets.subsonic_inlet_specs import SubsonicInletSpecs
-from subsystems.propulsion.motors.components.nozzles.convergent_nozzle_specs import ConvergentNozzleSpecs
-from subsystems.propulsion.motors.components.reactors.fast_neutron_reactor_specs import FastNeutronReactorSpecs
+from properties.fluids.possible_coolants import FLUIDS
+from subsystems.propulsion.shared_components.combustors.combustor_specs import CombustorSpecs
+from subsystems.propulsion.shared_components.compressors.annulus_type import AnnulusType
+from subsystems.propulsion.shared_components.compressors.axial_compressor_geometry import AxialCompressorGeometry
+from subsystems.propulsion.shared_components.compressors.axial_compressor_specs import AxialCompressorSpecs
+from subsystems.propulsion.shared_components.compressors.centrifugal_compressor_specs import CentrifugalCompressorSpecs
+from subsystems.propulsion.turbofans.components.fan.fan_specs import FanSpecs
+from subsystems.propulsion.shared_components.heat_exchangers.heat_exchanger_specs import HeatExchangerSpecs
+from subsystems.propulsion.shared_components.inlets.subsonic_inlet_geometry import SubsonicInletGeometry
+from subsystems.propulsion.shared_components.inlets.subsonic_inlet_specs import SubsonicInletSpecs
+from subsystems.propulsion.shared_components.nozzles.convergent_nozzle.convergent_nozzle_specs import ConvergentNozzleSpecs
+from subsystems.propulsion.shared_components.reactors.fast_neutron_reactor_specs import FastNeutronReactorSpecs
 
 
 #---- Subsonic inlet ----#

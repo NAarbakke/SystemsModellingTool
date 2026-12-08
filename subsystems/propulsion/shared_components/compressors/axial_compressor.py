@@ -1,14 +1,14 @@
 from dataclasses import replace
 
 import numpy as np
-from subsystems.propulsion.motors.components.base_component import Component
-from subsystems.propulsion.motors.helpers.gas_model import GasModel
-from subsystems.propulsion.motors.helpers.flow_state import FlowState
-from subsystems.propulsion.motors.helpers.total_to_static import static_from_mach, static_from_mass_flow, static_from_velocity
-from subsystems.propulsion.motors.components.compressors.axial_compressor_specs import AxialCompressorSpecs
-from subsystems.propulsion.motors.components.compressors.axial_compressor_geometry import AxialCompressorGeometry
-from subsystems.propulsion.motors.components.compressors.axial_compressor_sizing import AxialCompressorSizing
-from subsystems.propulsion.motors.components.compressors.annulus_type import AnnulusType
+from subsystems.propulsion.shared_components.base_component import Component
+from subsystems.propulsion.helpers.gas_model import GasModel
+from subsystems.propulsion.helpers.flow_state import FlowState
+from subsystems.propulsion.helpers.total_to_static import static_from_mach, static_from_mass_flow, static_from_velocity
+from subsystems.propulsion.shared_components.compressors.axial_compressor_specs import AxialCompressorSpecs
+from subsystems.propulsion.shared_components.compressors.axial_compressor_geometry import AxialCompressorGeometry
+from subsystems.propulsion.shared_components.compressors.axial_compressor_sizing import AxialCompressorSizing
+from subsystems.propulsion.shared_components.compressors.annulus_type import AnnulusType
 
 
 class AxialCompressor(Component):

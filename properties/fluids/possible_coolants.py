@@ -1,5 +1,5 @@
 import numpy as np
-from subsystems.propulsion.motors.helpers.air_properties import air_properties
+from subsystems.propulsion.helpers.air_properties import air_properties
 
 def sodium_properties(T, P=2e5):
     """Liquid sodium.  Valid 371 - 1155 K.

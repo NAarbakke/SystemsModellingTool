@@ -1,6 +1,6 @@
 import numpy as np
 from graphics.plots.plotting_functions import plot_two_quantities
-from subsystems.propulsion.motors.solid_rocket.solid_rocket import compute_motor_characteristics
+from subsystems.propulsion.solid_rockets.solid_rocket import compute_motor_characteristics
 from environment.constants import R, G, m_earth, r_earth, rho_atm_0, P_atm_0, g_0
 from systems.missiles.SS_N_33_Tsirkon.specifications.propellant_parameters import a_coeff, n_coeff, rho_grain
 from systems.missiles.SS_N_33_Tsirkon.specifications.stage1_parameters import d, d_throat, d_nozzle, r_grain_in_0, L_motor, t_casing, m_wet, m_dry, m_grain, t_burn, n_nozzle, n_prop, L_grain, r_grain_out, A_throat, A_nozzle, exp_ratio

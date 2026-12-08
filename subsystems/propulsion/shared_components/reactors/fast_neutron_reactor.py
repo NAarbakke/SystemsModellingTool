@@ -1,9 +1,9 @@
 import numpy as np
 
-from subsystems.propulsion.motors.components.base_component import Component
-from subsystems.propulsion.motors.helpers.flow_state import FlowState
-from subsystems.propulsion.motors.helpers.gas_model import GasModel
-from subsystems.propulsion.motors.components.reactors.fast_neutron_reactor_specs import FastNeutronReactorSpecs
+from subsystems.propulsion.shared_components.base_component import Component
+from subsystems.propulsion.helpers.flow_state import FlowState
+from subsystems.propulsion.helpers.gas_model import GasModel
+from subsystems.propulsion.shared_components.reactors.fast_neutron_reactor_specs import FastNeutronReactorSpecs
 
 
 class FastNeutronReactor(Component):

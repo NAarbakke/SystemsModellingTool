@@ -7,8 +7,8 @@ import json
 
 from systems.missiles.SS_N_33_Tsirkon.scenarios.time_setup import dt, t, n_t
 from environment.constants import g_0, rad2deg
-from integrators.forward_euler import forward_euler
-from integrators.runge_kutta_4 import runge_kutta_4
+from tools.integrators.forward_euler import forward_euler
+from tools.integrators.runge_kutta_4 import runge_kutta_4
 from subsystems.body.flight_dynamics.flat_earth_6dof_eom import flat_earth_6dof_eom
 from subsystems.body.flight_dynamics.flat_earth_3dof_eom import flat_earth_3dof_eom
 from environment.atmosphere.get_environmental_conditions import get_environmental_conditions

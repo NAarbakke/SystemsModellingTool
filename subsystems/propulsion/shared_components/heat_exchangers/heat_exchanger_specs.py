@@ -4,7 +4,7 @@ from dataclasses import dataclass
 @dataclass
 class HeatExchangerSpecs:
     """
-    No defaults: values come from a vehicle specification (e.g. specifications/SKYF/engine.py).
+    No defaults: values come from a vehicle specification (e.g. systems/missiles/SSC_X_9_SKYFALL/specifications/engine.py).
     """
     T_cold_out: float       # [K]    target cold-side (air) outlet temperature
     hot_fluid: str          # [-]    reactor coolant, e.g. "helium"

@@ -1,9 +1,9 @@
-from subsystems.propulsion.motors.components.base_component import Component
-from subsystems.propulsion.motors.helpers.flow_state import FlowState
-from subsystems.propulsion.motors.helpers.gas_model import GasModel
-from subsystems.propulsion.motors.helpers.total_to_static import static_from_mass_flow
-from subsystems.propulsion.motors.components.inlets.subsonic_inlet_specs import SubsonicInletSpecs
-from subsystems.propulsion.motors.components.inlets.subsonic_inlet_geometry import SubsonicInletGeometry
+from subsystems.propulsion.shared_components.base_component import Component
+from subsystems.propulsion.helpers.flow_state import FlowState
+from subsystems.propulsion.helpers.gas_model import GasModel
+from subsystems.propulsion.helpers.total_to_static import static_from_mass_flow
+from subsystems.propulsion.shared_components.inlets.subsonic_inlet_specs import SubsonicInletSpecs
+from subsystems.propulsion.shared_components.inlets.subsonic_inlet_geometry import SubsonicInletGeometry
 
 
 class SubsonicInlet(Component):

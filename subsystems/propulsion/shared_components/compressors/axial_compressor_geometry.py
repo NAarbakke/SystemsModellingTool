@@ -1,6 +1,6 @@
 import numpy as np
 from dataclasses import dataclass
-from subsystems.propulsion.motors.components.compressors.annulus_type import AnnulusType
+from subsystems.propulsion.shared_components.compressors.annulus_type import AnnulusType
 
 
 @dataclass

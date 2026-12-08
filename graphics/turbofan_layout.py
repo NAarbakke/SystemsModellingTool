@@ -9,10 +9,10 @@ import numpy as np
 
 from graphics.core_layout import COMBUSTOR_LENGTH, HEAT_EXCHANGER_LENGTH, centrifugal_core_layout, core_layout
 from graphics.engine_illustration import BODY, CASING, CASING_THICKNESS, FREESTREAM_LENGTH, EngineLayout, GasPath, gas_path
-from subsystems.propulsion.motors.components.compressors.axial_compressor_sizing import AxialCompressorSizing
-from subsystems.propulsion.motors.turbofans.single_spool_closed_cycle_nuclear_fuel_turbofan_specs import SingleSpoolClosedCycleNuclearTurbofanSpecs
-from subsystems.propulsion.motors.turbofans.single_spool_open_cycle_liquid_fuel_turbofan_specs import SingleSpoolOpenCycleLiquidFuelTurbofanSpecs
-from subsystems.propulsion.motors.turbofans.single_spool_open_cycle_nuclear_fuel_turbofan_specs import SingleSpoolOpenCycleNuclearTurbofanSpecs
+from subsystems.propulsion.shared_components.compressors.axial_compressor_sizing import AxialCompressorSizing
+from subsystems.propulsion.turbofans.single_spool_closed_cycle_nuclear_fuel_turbofan_specs import SingleSpoolClosedCycleNuclearTurbofanSpecs
+from subsystems.propulsion.turbofans.single_spool_open_cycle_liquid_fuel_turbofan_specs import SingleSpoolOpenCycleLiquidFuelTurbofanSpecs
+from subsystems.propulsion.turbofans.single_spool_open_cycle_nuclear_fuel_turbofan_specs import SingleSpoolOpenCycleNuclearTurbofanSpecs
 
 TurbofanSpecs = (SingleSpoolOpenCycleNuclearTurbofanSpecs | SingleSpoolClosedCycleNuclearTurbofanSpecs
                           | SingleSpoolOpenCycleLiquidFuelTurbofanSpecs)

@@ -1,7 +1,7 @@
 import numpy as np 
 import math as m
 from systems.missiles.SS_N_33_Tsirkon.specifications import stage1_parameters, stage2_parameters, propellant_parameters
-from subsystems.propulsion.motors.solid_rocket.solid_rocket import compute_motor_characteristics
+from subsystems.propulsion.solid_rockets.solid_rocket import compute_motor_characteristics
 from environment.constants import R
 from systems.missiles.SS_N_33_Tsirkon.scenarios.time_setup import t, dt
 #from system_specifications.SS_N_33_Zircon.vehicle_parameters import t_coasting

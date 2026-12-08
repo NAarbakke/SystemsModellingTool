@@ -1,5 +1,5 @@
 from environment.atmosphere.international_standard_atmosphere import InternationalStandardAtmosphere
-from subsystems.propulsion.motors.helpers.gas_model import GasModel
+from subsystems.propulsion.helpers.gas_model import GasModel
 from systems.shared.flight_condition import FlightCondition
 
 

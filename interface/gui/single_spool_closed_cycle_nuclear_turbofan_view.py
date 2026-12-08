@@ -11,11 +11,11 @@ from interface.gui.component_inputs import (
     apply_axial_compressor, apply_convergent_nozzle, apply_fan, apply_heat_exchanger, apply_inlet,
     axial_compressor_inputs, convergent_nozzle_inputs, fan_inputs, heat_exchanger_inputs, inlet_inputs)
 from interface.gui.dashboard_view import NO_EXPANSION, EngineView, Snapshot, flight_subtitle
-from specifications.SKYF.engine import specs_closed_cycle_nuclear as base
-from specifications.SKYF.flight_state.cruise import cruise
-from subsystems.propulsion.motors.helpers.gas_model import GasModel
-from subsystems.propulsion.motors.helpers.stations import stations
-from subsystems.propulsion.motors.turbofans.single_spool_closed_cycle_nuclear_fuel_turbofan import SingleSpoolClosedCycleNuclearTurbofan
+from systems.missiles.SSC_X_9_SKYFALL.specifications.engine import specs_closed_cycle_nuclear as base
+from systems.missiles.SSC_X_9_SKYFALL.specifications.flight_state.cruise import cruise
+from subsystems.propulsion.helpers.gas_model import GasModel
+from subsystems.propulsion.helpers.stations import stations
+from subsystems.propulsion.turbofans.single_spool_closed_cycle_nuclear_fuel_turbofan import SingleSpoolClosedCycleNuclearTurbofan
 
 STATIONS = stations("0", "1", "2", "25", "3", "4", "5", "9", "13", "17", "19")
 

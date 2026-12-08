@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from environment.atmosphere.atmospheric_conditions import AtmosphericConditions
 from environment.atmosphere.international_standard_atmosphere import InternationalStandardAtmosphere
-from subsystems.propulsion.motors.helpers.gas_model import GasModel
+from subsystems.propulsion.helpers.gas_model import GasModel
 
 
 @dataclass(frozen=True)

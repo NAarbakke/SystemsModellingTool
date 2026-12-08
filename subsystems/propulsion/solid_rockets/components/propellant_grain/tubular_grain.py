@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from subsystems.propulsion.motors.solid_rockets.components.motor_case.motor_case import MotorCase
+from subsystems.propulsion.solid_rockets.components.motor_case.motor_case import MotorCase
 
 
 @dataclass(frozen=True)

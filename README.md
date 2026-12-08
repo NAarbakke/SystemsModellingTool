@@ -66,7 +66,7 @@ One operating point in the terminal, performance and station tables:
 .venv\Scripts\python -m interface.cli.run --engine nuclear_turbofan --inputs
 ```
 
-Inputs default to the SKYF specification (`specifications/SKYF/`); the flight
+Inputs default to the SKYF specification (`systems/missiles/SSC_X_9_SKYFALL/specifications/`); the flight
 condition is altitude and airspeed, with temperature and pressure from the ISA.
 The TUI (`python -m interface.tui.reports_app`) shows the same tables live and
 builds PDF reports. Studies live in `studies/`, each with its report, e.g.
@@ -99,7 +99,6 @@ dashboard's **Export report** button (current slider values, via `POST /api/engi
 
 ## Status
 
-Under active development. Several entry-point scripts currently reference
-specification classes/fields (`specs`, `EngineSpecifications`,
-`BlackBoxReactorSpecs`) that don't exist yet in `specifications/SKYF/engine.py`
-— see `workflow/todo.md` for the current punch list.
+Under active development. The engine models, CLI, dashboard API and reports run;
+open items (unmigrated plotting code, unfinished modules) are in
+`documentation/workflow/todo.md`.

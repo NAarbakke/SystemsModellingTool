@@ -8,7 +8,7 @@ closed-cycle nuclear turbofan heat exchanger (air-to-coolant counterflow).
 ## 1. Thermophysical Properties
 
 These properties are directly used by the HX sizing model
-(`propulsion/motors/components/heat_exchangers.py`) and determine heat exchanger
+(`subsystems/propulsion/shared_components/heat_exchangers/heat_exchangers.py`) and determine heat exchanger
 geometry, performance, and pressure drops.
 
 | Property | Symbol | Why it matters |

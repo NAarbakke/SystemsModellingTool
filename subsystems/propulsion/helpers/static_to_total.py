@@ -1,11 +1,11 @@
 from __future__ import annotations
 from typing import TYPE_CHECKING
-from subsystems.propulsion.motors.helpers.flow_state import FlowState
+from subsystems.propulsion.helpers.flow_state import FlowState
 import numpy as np
 
 if TYPE_CHECKING:
     from environment.atmosphere.atmospheric_conditions import AtmosphericConditions
-    from subsystems.propulsion.motors.helpers.gas_model import GasModel
+    from subsystems.propulsion.helpers.gas_model import GasModel
 
 
 def static_to_total(static: AtmosphericConditions, M: float, gas: GasModel) -> FlowState:

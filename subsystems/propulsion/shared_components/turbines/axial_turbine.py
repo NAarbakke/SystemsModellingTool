@@ -1,8 +1,8 @@
-from subsystems.propulsion.motors.components.base_component import Component
-from subsystems.propulsion.motors.helpers.gas_model import GasModel
-from subsystems.propulsion.motors.helpers.flow_state import FlowState
-from subsystems.propulsion.motors.components.turbines.stage import TurbineStage
-from subsystems.propulsion.motors.components.turbines.axial_turbine_specs import AxialTurbineSpecs
+from subsystems.propulsion.shared_components.base_component import Component
+from subsystems.propulsion.helpers.gas_model import GasModel
+from subsystems.propulsion.helpers.flow_state import FlowState
+from subsystems.propulsion.shared_components.turbines.stage import TurbineStage
+from subsystems.propulsion.shared_components.turbines.axial_turbine_specs import AxialTurbineSpecs
 
 #add stage length stuff
 

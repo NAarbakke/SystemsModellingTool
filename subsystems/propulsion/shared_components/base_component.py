@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 
-from subsystems.propulsion.motors.helpers.flow_state import FlowState
-from subsystems.propulsion.motors.helpers.gas_model import GasModel
+from subsystems.propulsion.helpers.flow_state import FlowState
+from subsystems.propulsion.helpers.gas_model import GasModel
 
 
 class Component(ABC):

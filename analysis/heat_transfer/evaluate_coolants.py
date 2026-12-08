@@ -15,12 +15,12 @@ this script:
 import numpy as np
 import pandas as pd
 from dataclasses import replace
-from subsystems.propulsion.motors.helpers.gas_model import GasModel
-from subsystems.propulsion.motors.turbofans.single_spool_closed_cycle_nuclear_fuel_turbofan import SingleSpoolClosedCycleNuclearTurbofan
-from subsystems.propulsion.coolants.possible_coolants import FLUIDS
-from subsystems.propulsion.motors.components.heat_exchangers.heat_exchangers import HeatExchanger
-from specifications.SKYF.engine import specs_closed_cycle_nuclear as specs
-from specifications.SKYF.flight_state.cruise import cruise
+from subsystems.propulsion.helpers.gas_model import GasModel
+from subsystems.propulsion.turbofans.single_spool_closed_cycle_nuclear_fuel_turbofan import SingleSpoolClosedCycleNuclearTurbofan
+from properties.fluids.possible_coolants import FLUIDS
+from subsystems.propulsion.shared_components.heat_exchangers.heat_exchangers import HeatExchanger
+from systems.missiles.SSC_X_9_SKYFALL.specifications.engine import specs_closed_cycle_nuclear as specs
+from systems.missiles.SSC_X_9_SKYFALL.specifications.flight_state.cruise import cruise
 
 # Coolants to evaluate (everything except air — air is the cold side)
 COOLANT_NAMES = [name for name in FLUIDS if name != "air"]
@@ -53,7 +53,7 @@ def check_temperature_feasibility(coolant_name, T_hot_in, T_hot_out_est):
 def estimate_T_hot_out(coolant_name, T_hot_in, P_hot, mdot_hot,
                        T_cold_in, T_cold_out, P_cold, mdot_cold):
     """Quick energy-balance estimate of coolant outlet temperature."""
-    from subsystems.propulsion.motors.helpers.air_properties import air_properties
+    from subsystems.propulsion.helpers.air_properties import air_properties
     cp_cold = air_properties(0.5 * (T_cold_in + T_cold_out), P_cold)["cp"]
     Q = mdot_cold * cp_cold * (T_cold_out - T_cold_in)
 

@@ -1,7 +1,7 @@
-from subsystems.propulsion.motors.components.base_component import Component
-from subsystems.propulsion.motors.helpers.gas_model import GasModel
-from subsystems.propulsion.motors.helpers.flow_state import FlowState
-from subsystems.propulsion.motors.components.compressors.centrifugal_compressor_specs import CentrifugalCompressorSpecs
+from subsystems.propulsion.shared_components.base_component import Component
+from subsystems.propulsion.helpers.gas_model import GasModel
+from subsystems.propulsion.helpers.flow_state import FlowState
+from subsystems.propulsion.shared_components.compressors.centrifugal_compressor_specs import CentrifugalCompressorSpecs
 
 
 class CentrifugalCompressor(Component):

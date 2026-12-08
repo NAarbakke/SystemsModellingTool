@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from subsystems.propulsion.shared.flow_state import FlowState
+from subsystems.propulsion.helpers.flow_state import FlowState
 
 
 @dataclass

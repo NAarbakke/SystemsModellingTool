@@ -8,8 +8,8 @@ from typing import Any, Callable
 import numpy as np
 
 from graphics.engine_illustration import EngineLayout
-from subsystems.propulsion.motors.components.compressors.axial_compressor_geometry import AxialCompressorGeometry
-from subsystems.propulsion.motors.components.compressors.axial_compressor_sizing import AxialCompressorSizing
+from subsystems.propulsion.shared_components.compressors.axial_compressor_geometry import AxialCompressorGeometry
+from subsystems.propulsion.shared_components.compressors.axial_compressor_sizing import AxialCompressorSizing
 from systems.shared.flight_condition import FlightCondition
 
 # Station plots: FlowState quantities against station, one panel per quantity. Total and static values of the

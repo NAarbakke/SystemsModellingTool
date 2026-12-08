@@ -66,23 +66,35 @@ studies/solid_propellant/study.py   <- studies/solid_propellant_study.py (empty 
 
 ---
 
-# Fix broken imports after the restructuring (in progress)
+# Fix broken imports after the restructuring
 
 User (2026-12-07): fix broken imports. `subsystems/propulsion/motors/` and `specifications/` no longer exist; ~47 files
 still import from them (e.g. `graphics/core_layout.py`, `interface/gui/*_view.py`). Blocks the engine views, API,
 CLI and engine reports.
 
 ## Plan
-- [ ] List every import whose target module no longer exists (`subsystems.propulsion.motors.*`, `specifications.*`, others)
-- [ ] Map each to its current file, confirming the imported names are defined there; flag paths with no clear home
-- [ ] Rewrite import lines only (no logic changes)
-- [ ] Verify: every touched module imports; `interface.cli.run`, `interface.reports.build` and `studies.liquid_propellant.study` run
+- [x] List every import whose target module no longer exists (`subsystems.propulsion.motors.*`, `specifications.*`, others)
+- [x] Map each to its current file, confirming the imported names are defined there; flag paths with no clear home
+- [x] Rewrite import lines only (no logic changes)
+- [x] Verify: every touched module imports; `interface.cli.run`, `interface.reports.build` and `studies.liquid_propellant.study` run
 
-## Known issues to recheck after the fix
-- Engine specs (`specifications/SKYF/engine.py`, cruise flight state) - new location not confirmed (`systems/missiles/SSC_X_9_SKYFALL/`?)
-- Turbojet model (`motors/turbojets/...`) - new location not confirmed
-- `BlackBoxReactor.__init__` type-hints an undefined `BlackBoxReactorSpecs` (may be fixed by `black_box_reactor_specs.py`)
-- `CentrifugalCompressor` and other components imported their specs from the SKYF engine file
-- `subsystems/gnc/control/control.py`, `subsystems/gnc/navigation/navigation.py`: unfinished function bodies (syntax errors)
-- Code moved from `U_SystemsModellingTool/` still uses U_-layout imports (`integrators.*`, `subsystems.propulsion.shared.*`,
-  `graphics.plots.*`) and needs scipy and CoolProp, which are not in `documentation/requirements.txt`
+## Review
+- Done 2026-12-08. 51 files, 246 import lines rewritten; the diff touches import lines only.
+- Mapping: `motors.components.*` -> `shared_components.*` (fan, duct, splitter -> `turbofans/components/`; convergent
+  nozzle -> `nozzles/convergent_nozzle/`), `motors.helpers|turbofans|turbojets|solid_rockets` -> same name one level up,
+  `specifications.SKYF.*` -> `systems.missiles.SSC_X_9_SKYFALL.specifications.*`, `coolants.possible_coolants` ->
+  `properties.fluids`, `integrators.*` -> `tools.integrators.*`, U_ `shared.flow_state` -> `helpers.flow_state`
+  (type hint only, no old definition to compare against).
+- Verified: CLI runs all 5 engines; API `/api/engines`, `evaluate` (all 5) and `report` return 200 (PDF);
+  `python -m interface.reports.build` writes the engine PDF; the TUI imports; the liquid propellant study still builds.
+
+## Still open (not import paths, need a decision)
+- `graphics.plots.*` (matplotlib plotting from U_, never migrated; only in `../U_SystemsModellingTool/graphics/plots/`):
+  `analysis/trajectory/main.py`, `analysis/trajectory/SS_N_33_Tsirkon.py`, `analysis/thrust_requirement/thrust_requirement_estimation.py`.
+  CLAUDE.md says no plotting libraries, so port, replace or drop?
+- `systems/missiles/SS_N_33_Tsirkon/specifications/motor_burn_profile.py` calls `compute_motor_characteristics()`
+  without `propellant_parameters` and `n_prop` (signature mismatch, runtime error).
+- 17 files have syntax errors (unfinished bodies / placeholders), e.g. `subsystems/gnc/control/control.py`,
+  `subsystems/gnc/navigation/navigation.py`, `subsystems/body/types/airframe.py`, `analysis/static_fire/static_fire.py`,
+  `systems/missiles/*/architecture/*.py`, solid-rocket chamber/grain files, CD nozzle files.
+- CoolProp is not installed or listed in `documentation/requirements.txt` (scipy is installed).

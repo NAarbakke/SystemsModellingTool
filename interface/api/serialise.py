@@ -12,9 +12,9 @@ import numpy as np
 from graphics.core_layout import compressor_rows
 from graphics.engine_illustration import FREESTREAM_LENGTH, LABEL_ROOM, LINER_INSET, N_ROD_LINES, EngineLayout, GasPath
 from interface.gui.dashboard_view import PANELS, EngineView, Snapshot, Tile, performance_tiles, sizing_tiles
-from subsystems.propulsion.motors.components.compressors.axial_compressor_geometry import AxialCompressorGeometry
-from subsystems.propulsion.motors.components.compressors.axial_compressor_sizing import AxialCompressorSizing
-from subsystems.propulsion.motors.helpers.flow_state import FlowState
+from subsystems.propulsion.shared_components.compressors.axial_compressor_geometry import AxialCompressorGeometry
+from subsystems.propulsion.shared_components.compressors.axial_compressor_sizing import AxialCompressorSizing
+from subsystems.propulsion.helpers.flow_state import FlowState
 
 
 def _num(v) -> float | None:

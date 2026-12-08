@@ -1,12 +1,12 @@
-from subsystems.propulsion.motors.helpers.gas_model import GasModel
-from subsystems.propulsion.motors.helpers.static_to_total import static_to_total
+from subsystems.propulsion.helpers.gas_model import GasModel
+from subsystems.propulsion.helpers.static_to_total import static_to_total
 from systems.shared.flight_condition import FlightCondition
-from subsystems.propulsion.motors.turbojets.single_spool_open_cycle_nuclear_turbojet_specs import SingleSpoolOpenCycleNuclearTurbojetSpecs
-from subsystems.propulsion.motors.components.inlets.subsonic_inlet import SubsonicInlet
-from subsystems.propulsion.motors.components.compressors.axial_compressor import AxialCompressor
-from subsystems.propulsion.motors.components.reactors.fast_neutron_reactor import FastNeutronReactor
-from subsystems.propulsion.motors.components.turbines.axial_turbine import AxialTurbine
-from subsystems.propulsion.motors.components.nozzles.convergent_nozzle import ConvergentNozzle
+from subsystems.propulsion.turbojets.single_spool_open_cycle_nuclear_turbojet_specs import SingleSpoolOpenCycleNuclearTurbojetSpecs
+from subsystems.propulsion.shared_components.inlets.subsonic_inlet import SubsonicInlet
+from subsystems.propulsion.shared_components.compressors.axial_compressor import AxialCompressor
+from subsystems.propulsion.shared_components.reactors.fast_neutron_reactor import FastNeutronReactor
+from subsystems.propulsion.shared_components.turbines.axial_turbine import AxialTurbine
+from subsystems.propulsion.shared_components.nozzles.convergent_nozzle.convergent_nozzle import ConvergentNozzle
 
 
 class SingleSpoolOpenCycleNuclearTurbojet:

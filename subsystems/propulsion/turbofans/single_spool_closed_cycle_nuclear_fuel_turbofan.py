@@ -1,15 +1,15 @@
-from subsystems.propulsion.motors.helpers.gas_model import GasModel
-from subsystems.propulsion.motors.helpers.static_to_total import static_to_total
+from subsystems.propulsion.helpers.gas_model import GasModel
+from subsystems.propulsion.helpers.static_to_total import static_to_total
 from systems.shared.flight_condition import FlightCondition
-from subsystems.propulsion.motors.turbofans.single_spool_closed_cycle_nuclear_fuel_turbofan_specs import SingleSpoolClosedCycleNuclearTurbofanSpecs
-from subsystems.propulsion.motors.components.inlets.subsonic_inlet import SubsonicInlet
-from subsystems.propulsion.motors.components.compressors.axial_compressor import AxialCompressor
-from subsystems.propulsion.motors.components.compressors.fan import Fan
-from subsystems.propulsion.motors.components.splitters.splitters import CoreSplitter, BypassSplitter
-from subsystems.propulsion.motors.components.heat_exchangers.heat_exchangers import HeatExchangerComponent
-from subsystems.propulsion.motors.components.turbines.axial_turbine import AxialTurbine
-from subsystems.propulsion.motors.components.ducting.ducting import Duct
-from subsystems.propulsion.motors.components.nozzles.convergent_nozzle import ConvergentNozzle
+from subsystems.propulsion.turbofans.single_spool_closed_cycle_nuclear_fuel_turbofan_specs import SingleSpoolClosedCycleNuclearTurbofanSpecs
+from subsystems.propulsion.shared_components.inlets.subsonic_inlet import SubsonicInlet
+from subsystems.propulsion.shared_components.compressors.axial_compressor import AxialCompressor
+from subsystems.propulsion.turbofans.components.fan.fan import Fan
+from subsystems.propulsion.turbofans.components.splitter.splitters import CoreSplitter, BypassSplitter
+from subsystems.propulsion.shared_components.heat_exchangers.heat_exchangers import HeatExchangerComponent
+from subsystems.propulsion.shared_components.turbines.axial_turbine import AxialTurbine
+from subsystems.propulsion.turbofans.components.duct.ducting import Duct
+from subsystems.propulsion.shared_components.nozzles.convergent_nozzle.convergent_nozzle import ConvergentNozzle
 
 
 class SingleSpoolClosedCycleNuclearTurbofan:
