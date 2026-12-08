@@ -1,3 +1,46 @@
+# Real air properties from CoolProp (GasModel and air_properties)
+
+User (2026-12-08): install CoolProp, use it where it helps; plan then implement items 1 and 2:
+`air_properties` cp polynomial is 15 % high at 1200 K (1345 vs 1174 J/kg/K), and `GasModel` holds cp fixed at
+1004.5 (gamma 1.40 everywhere; real air at 1200 K is 1.32).
+
+Scope: air only. Combustion products stay modelled as air (as today); CEA is the tool for those later.
+Coolants (sodium, NaK, helium via CoolProp) are a later step.
+
+## Plan
+- [x] 1. `properties/fluids/fluid.py`: `Fluid` class, a thin CoolProp wrapper for one fluid. Ideal-gas `cp0(T)`, `R`,
+      and at (T, P): `rho`, `cp`, `mu`, `k`, `Pr`. Shared, generic, owned by `properties/` like the other fluid data.
+- [x] 2. `GasModel` (`subsystems/propulsion/helpers/gas_model.py`): same interface (`cp(T)`, `gamma(T)`, `R`, `a()`),
+      backed by `Fluid("Air")`: `cp(T)` = ideal-gas cp of air, `R` from CoolProp (287.05), `gamma = cp/(cp - R)`.
+      Ideal-gas cp because every engine relation in the code is ideal-gas (constant R); pressure effect on cp is <0.1 % here.
+      Constructor stays `GasModel()` so no caller changes. Drop the commented-out dead code.
+- [x] 3. `air_properties(T, P)` (moved to `properties/fluids/air_properties.py` on request): same signature and returned dict, values from `Fluid("Air")`. Default `P` fixed to
+      101325 Pa (was 1013250 = 10 bar).
+- [x] 4. `CoolProp==8.1.0` in `documentation/requirements.txt` (done at install)
+- [x] 5. Verify:
+      - cp, gamma, mu, k of air at 300 / 700 / 1200 / 1800 K against reference values
+      - All 5 engines: before/after net thrust, TSFC, station temperatures (baseline saved before the change); explain the shifts
+      - Evaluate time per engine stays interactive (baseline 0.4-2 ms)
+      - CLI, API evaluate/report, engine PDF, coolant study and liquid propellant study all run
+
+- [x] 6. (Added after re-plan) Combustor, convergent nozzle and centrifugal compressor computed delta h as
+      `cp(T2)*T2 - cp(T1)*T1`: exact for constant cp, 15 % (fuel) / 9 % (jet velocity) too high with real cp. Switched to
+      `cp(T_mean) * (T2 - T1)`, the form the axial compressor, fan and reactor already use (user's choice).
+
+## Review
+- Done 2026-12-08. New `properties/fluids/fluid.py` (`Fluid`, CoolProp, one state per thread); `GasModel` and
+  `air_properties` use it; `air_properties` moved to `properties/fluids/`.
+- Air vs reference tables (cp 1005/1075/1174/1237 J/kg/K at 300/700/1200/1800 K, gamma 1.324 at 1200 K): match.
+- Control: with cp forced back to 1004.5 / R 287.0 and the old air polynomial, all 5 engines reproduce the baseline
+  CLI output exactly, so the component edits change nothing at constant cp.
+- Result shifts (default SKYF point): fuel flow / reactor power +9-10 % (real delta h 400->1200 K is 877 vs 804 kJ/kg),
+  net thrust +2-3 %, closed-cycle reactor power -4.7 % (old polynomial cp ~5 % high). Coolant ranking unchanged.
+- Evaluate 1-4 ms per engine (was 0.4-2 ms). CLI, API evaluate/report, engine PDF, TUI import, coolant and
+  liquid propellant studies all run.
+- Not changed: the axial turbine still uses cp at its inlet temperature for the temperature drop (~0.6 % vs mean cp).
+
+---
+
 # Split `reports/` into a generic tool, the engine report and the study reports
 
 User (2026-12-07): move the report-writing and plotting machinery to `tools/`, the engine report (dashboard / API / TUI /

@@ -25,12 +25,12 @@ class Combustor(Component):
     def process(self, flow: FlowState) -> FlowState:
         Tt_in = flow.Tt
         Pt_in = flow.Pt
-        cp_in = self.gas.cp(Tt_in)
-        # Simplified constant cp model for products; you can refine
+        # Products modelled as air; delta h with cp at the mean temperature
+        cp_mean = self.gas.cp(0.5 * (Tt_in + self.T_tet))
         cp_out = self.gas.cp(self.T_tet)
 
         # Solve for fuel/air ratio f (textbook burner equation)
-        f = (cp_out * self.T_tet - cp_in * Tt_in) / (self.eta_comb * self.LHV - cp_out * self.T_tet)
+        f = cp_mean * (self.T_tet - Tt_in) / (self.eta_comb * self.LHV - cp_out * self.T_tet)
         self.last_fuel_air_ratio = f
 
         m_dot_out = flow.m_dot * (1.0 + f)

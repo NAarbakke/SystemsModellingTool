@@ -53,7 +53,7 @@ def check_temperature_feasibility(coolant_name, T_hot_in, T_hot_out_est):
 def estimate_T_hot_out(coolant_name, T_hot_in, P_hot, mdot_hot,
                        T_cold_in, T_cold_out, P_cold, mdot_cold):
     """Quick energy-balance estimate of coolant outlet temperature."""
-    from subsystems.propulsion.helpers.air_properties import air_properties
+    from properties.fluids.air_properties import air_properties
     cp_cold = air_properties(0.5 * (T_cold_in + T_cold_out), P_cold)["cp"]
     Q = mdot_cold * cp_cold * (T_cold_out - T_cold_in)
 

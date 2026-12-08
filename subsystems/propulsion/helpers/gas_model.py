@@ -1,22 +1,19 @@
+from properties.fluids.fluid import Fluid
+
+
 class GasModel:
     """
-    Very simple gas model: cp(T), gamma(T), R.
-    You can later replace cp() with a polynomial and gamma(T) accordingly.
+    Calorically imperfect ideal gas: cp(T) and gamma(T) of real air (CoolProp), constant R.
+    The working fluid is air throughout, including downstream of a combustor.
     """
 
-    def __init__(self, R: float = 287.0):
-        self.R = R
-
-    #def R_spec(self, R_universal: float = 8.31446261815324):
-     #   M = cea_stuff
-     #   M_avg use? think so
-      #  R_spec = R_universal / M
-       # return R_spec
+    def __init__(self, fluid: str = "Air"):
+        self.fluid = Fluid(fluid)
+        self.R = self.fluid.R                   # [J/(kg K)] 287.05 for air
 
     def cp(self, T: float) -> float:
-        # Placeholder: constant cp. Replace with cp(T) if you like.
-        cp = 1004.5
-        return cp
+        """Ideal-gas cp at T [J/(kg K)]."""
+        return self.fluid.cp0(T)
 
     def gamma(self, T: float) -> float:
         cp = self.cp(T)
@@ -27,6 +24,3 @@ class GasModel:
     def a(self) -> float:
         a = 340.29  #at sea level for now, later consider altitude
         return a
-
-    # def c_p_exhaust(self, T: float, f: float) -> float:
-    # not cea

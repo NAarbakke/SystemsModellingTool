@@ -27,7 +27,6 @@ class ConvergentNozzle(Component):
         Tt_in = flow.Tt
         Pt_in = flow.Pt
 
-        cp = self.gas.cp(Tt_in)
         gamma = self.gas.gamma(Tt_in)
         R = self.gas.R
 
@@ -41,9 +40,9 @@ class ConvergentNozzle(Component):
             #P_throat = Pt_in * (2 / (gamma + 1))**(gamma / (gamma - 1))
             #P_exit = P_throat # > P_atm
             T_exit = Tt_in / (1.0 + 0.5 * (gamma - 1.0) * M_exit**2)
-            cp_exit = self.gas.cp(T_exit)
+            cp_mean = self.gas.cp(0.5 * (Tt_in + T_exit))
             P_exit = Pt_in / ((1.0 + 0.5 * (gamma - 1.0) * M_exit**2)**(gamma / (gamma - 1)))
-            V_exit_ideal = np.sqrt(2.0 * (cp * Tt_in - cp_exit * T_exit))
+            V_exit_ideal = np.sqrt(2.0 * cp_mean * (Tt_in - T_exit))    # delta h with cp at the mean temperature
             #V_exit_ideal = np.sqrt(gamma * R * T_thoat)   # alternative eq.    ###use updated R(T_throat)
             V_exit = np.sqrt(self.eta_isen) * V_exit_ideal # = C_velocity * V_exit_ideal, where C_velocity = 0.92 - 0.98
             #m_dot = ((Pt_in * A_throat) / np.sqrt(Tt_in)) * np.sqrt(gamma / R) * (2 / (gamma + 1))**((gamma + 1) / (2 * (gamma - 1)))
@@ -53,8 +52,8 @@ class ConvergentNozzle(Component):
             M_exit = np.sqrt((2 / (gamma - 1)) * ((Pt_in / P_exit)**((gamma - 1) / gamma) - 1))
             #T_exit = Tt_in * (P_exit / Pt_in) ** ((gamma - 1.0) / gamma)   #alternative eq.
             T_exit = Tt_in / (1.0 + 0.5 * (gamma - 1.0) * M_exit**2)
-            cp_exit = self.gas.cp(T_exit)
-            V_exit_ideal = np.sqrt(2.0 * (cp * Tt_in - cp_exit * T_exit))
+            cp_mean = self.gas.cp(0.5 * (Tt_in + T_exit))
+            V_exit_ideal = np.sqrt(2.0 * cp_mean * (Tt_in - T_exit))    # delta h with cp at the mean temperature
             #V_exit_ideal = np.sqrt(2 * cp * Tt_in * (1 - (P_exit / Pt_in)**((gamma - 1) / gamma)))
             #V_exit_ideal = M_exit * np.sqrt(gamma * R * T_exit)    #alternative eq.    #use updated R
             V_exit = np.sqrt(self.eta_isen) * V_exit_ideal

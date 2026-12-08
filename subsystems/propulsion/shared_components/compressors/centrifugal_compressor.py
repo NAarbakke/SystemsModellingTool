@@ -15,14 +15,12 @@ class CentrifugalCompressor(Component):
         Pt_in = flow.Pt
         m_dot = flow.m_dot
 
-        cp_in = self.gas.cp(Tt_in)
         gamma = self.gas.gamma(Tt_in)
 
         Tt_out = Tt_in * self.PR ** ((gamma - 1.0) / (gamma * self.eta_poly))
         Pt_out = Pt_in * self.PR
-        cp_out = self.gas.cp(Tt_out)
-        #work = cp * (Tt_out - Tt_in)  # work per kg (positive: power input)
-        work = cp_out * Tt_out - cp_in * Tt_in
+        cp_mean = self.gas.cp(0.5 * (Tt_in + Tt_out))
+        work = cp_mean * (Tt_out - Tt_in)       # work per kg = delta h (positive: power input)
 
         self.last_work_per_kg = work
 
