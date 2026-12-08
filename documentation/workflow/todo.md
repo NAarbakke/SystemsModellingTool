@@ -132,9 +132,6 @@ CLI and engine reports.
   `python -m interface.reports.build` writes the engine PDF; the TUI imports; the liquid propellant study still builds.
 
 ## Still open (not import paths, need a decision)
-- `graphics.plots.*` (matplotlib plotting from U_, never migrated; only in `../U_SystemsModellingTool/graphics/plots/`):
-  `analysis/trajectory/main.py`, `analysis/trajectory/SS_N_33_Tsirkon.py`, `analysis/thrust_requirement/thrust_requirement_estimation.py`.
-  CLAUDE.md says no plotting libraries, so port, replace or drop?
 - `systems/missiles/SS_N_33_Tsirkon/specifications/motor_burn_profile.py` calls `compute_motor_characteristics()`
   without `propellant_parameters` and `n_prop` (signature mismatch, runtime error).
 - 17 files have syntax errors (unfinished bodies / placeholders), e.g. `subsystems/gnc/control/control.py`,

@@ -100,5 +100,5 @@ dashboard's **Export report** button (current slider values, via `POST /api/engi
 ## Status
 
 Under active development. The engine models, CLI, dashboard API and reports run;
-open items (unmigrated plotting code, unfinished modules) are in
+open items (unfinished modules) are in
 `documentation/workflow/todo.md`.

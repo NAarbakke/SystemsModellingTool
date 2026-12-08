@@ -1,5 +1,4 @@
 import numpy as np
-from graphics.plots.plotting_functions import plot_two_quantities
 from subsystems.propulsion.solid_rockets.solid_rocket import compute_motor_characteristics
 from environment.constants import R, G, m_earth, r_earth, rho_atm_0, P_atm_0, g_0
 from systems.missiles.SS_N_33_Tsirkon.specifications.propellant_parameters import a_coeff, n_coeff, rho_grain

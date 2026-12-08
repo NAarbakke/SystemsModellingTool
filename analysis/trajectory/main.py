@@ -12,7 +12,6 @@ from tools.integrators.runge_kutta_4 import runge_kutta_4
 from subsystems.body.flight_dynamics.flat_earth_6dof_eom import flat_earth_6dof_eom
 from subsystems.body.flight_dynamics.flat_earth_3dof_eom import flat_earth_3dof_eom
 from environment.atmosphere.get_environmental_conditions import get_environmental_conditions
-from graphics.plots.plotting_functions import plot_state_vector, plot_3_quantities, plot_force_vector, plot_n_nr_of_quantities_in_2D, plot_moment_vector
 from systems.missiles.SS_N_33_Tsirkon.specifications import motor_burn_profile, aerodynamic_model, vehicle_parameters, stage1_parameters, stage2_parameters, initial_conditions
 
 with open('data/missiles/SS_N_33_Tsirkon/simulation_setup/SS_N_33_Tsirkon_setup.json', 'r') as file:
@@ -78,15 +77,6 @@ I_tot = sum(force_vector[3]) * dt         #thik its correct now                 
 I_sp_simulated = I_tot / (g_0 * stage1_parameters.m_grain)              #simulate burn in vacuum or at sealevel for I_sp calc? considering P_atm changes in flight
 print(f"I_sp from simulation: {I_sp_simulated} s")
 
-
-
-#Plotting - move to plotting folder - read from stored state vector data
-state_vector_over_time_plot = plot_state_vector(t, state_vector)        #add inertia plots
-force_vector_over_time_plot = plot_force_vector(t, force_vector[0:5, :])
-moment_vector_over_tme_plot = plot_moment_vector(t, force_vector[5:8, :])
-spatial_plot = plot_3_quantities(pos_north, -pos_east, altitude)                #east pos sign reversed
-flight_data_plots = plot_n_nr_of_quantities_in_2D(t, 3, [alpha * rad2deg, beta * rad2deg, Mach_nr], ['Alpha [deg]', 'Beta [deg]', 'Mach nr [-]'])
-#air_data_plots = plot_n_nr_of_quantities_in_2D(t, 4, [rho_atm, P_atm, sound_speed, g], ['Atmospheric density [kg/m3]', 'Atmospheric pressure [Pa]', 'Speed of sound [m/s]', 'Gravitational acceleration [m/s2]'])
 
 
 ####store t and state vector to do quick plots and analysis without rerunning sim
