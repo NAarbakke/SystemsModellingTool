@@ -24,5 +24,5 @@ if simulation_setup['governing_equations'] == "flat_earth_6dof_eom":
 
 
 class Trajectory:
-    def __init__(self):
+    def __init__(self, simulation_setup, governing_equations, initial_conditions, integrator):
         self.
