@@ -1,9 +1,8 @@
 
 
-
 class SolidRocket:
-    def __init__(self, grain_geometry: GrainGeometry, propellant: PropellantParameters, nozzle_geometry: NozzleGeometry):
-        self.combustion_chamber = CombustionChamber(grain_geometry, propellant)
+    def __init__(self, grain_geometry: GrainGeometry, propellant_parameters: PropellantParameters, nozzle_geometry: NozzleGeometry):
+        self.combustion_chamber = CombustionChamber(grain_geometry, propellant_parameters)
         self.nozzle = ConvergentDiverentConicalNozzle(nozzle_geometry)         # generic nozzle - specify Conical in Tsirkon class?
         
         
@@ -15,7 +14,3 @@ class SolidRocket:
         P_atm = # call get atm function
         F_thrust_ideal = m_dot * V_exit + (P_exit - P_atm) * A_exit
         return F_thrust_ideal
-        
-    def mass(self) -> float:
-        m = m_wet - m_dot * dt  # or put in Aiframe class? yes
-        return m

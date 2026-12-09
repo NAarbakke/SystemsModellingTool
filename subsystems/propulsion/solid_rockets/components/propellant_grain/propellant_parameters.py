@@ -2,8 +2,7 @@ from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
-class Propellant:
-    """Solid propellant formulation and burn-rate law (r_dot = a_coeff * P_chamber**n_coeff)."""
+class PropellantParameters:
     a_coeff: float              # [m/s] burn rate coefficient (grain composition dependent)
     n_coeff: float              # [-] pressure exponent (grain composition dependent)
 

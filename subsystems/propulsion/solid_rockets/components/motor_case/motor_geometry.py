@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
-class MotorCase:
+class MotorGeometry:
     d: float                    # [m] outer diameter
     L: float                    # [m] length, without nozzle
     t_casing: float             # [m] casing wall thickness

@@ -8,12 +8,12 @@ class ZeroDimensionalModel:
         a_coeff     xx < xx < xx
         n_coeff     < 1
     """
-    def __init__(self, state: CombustionChamberState, grain_geometry: GrainGeometry, propellant: PropellantParameters, motor_geometry: MotorGeometry):
+    def __init__(self, state: CombustionChamberState, grain_geometry: GrainGeometry, propellant_parameters: PropellantParameters, motor_geometry: MotorGeometry):
         self.state = state
 
         self.grain_geometry = BATES(GrainGeometry)     # should be able to choose which ever grain geo - choice of BATES should live in Tsirkon class? to keep this one generic
         
-        self.a_coeff = propellant.a_coeff
+        self.a_coeff = propellant_parameters.a_coeff
         self.A_throat = motor_geometry.A_throat
         #A_exit somewhere - actually no, remove from eqs
 
