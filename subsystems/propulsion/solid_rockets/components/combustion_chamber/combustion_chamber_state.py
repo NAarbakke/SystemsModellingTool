@@ -7,6 +7,7 @@ class CombustionChamberState:
     
     A_burn: float || None 
     T_chamber: float || None
+    m_dot: float
     #V_burned?
     #gamma?
     #R?
