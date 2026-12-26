@@ -12,6 +12,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from graphics.engine_illustration import smooth_fraction
 from subsystems.propulsion.shared_components.compressors.axial_compressor_geometry import AxialCompressorGeometry
 from subsystems.propulsion.shared_components.compressors.axial_compressor_sizing import AxialCompressorSizing
 from subsystems.propulsion.shared_components.nozzles.convergent_nozzle.convergent_nozzle_specs import ConvergentNozzleSpecs
@@ -97,12 +98,18 @@ def _core(x_3: float, x_c: list[float], r_hub_c: list[float], r_tip_c: list[floa
     stators.append((x_4 + 0.10 * TURBINE_LENGTH, x_4 + 0.40 * TURBINE_LENGTH))
     rotors.append((x_4 + 0.55 * TURBINE_LENGTH, x_4 + 0.85 * TURBINE_LENGTH))
 
+    # Keep every sized section. Round only the nominal fairings and exhaust cone.
+    t = np.linspace(0, 1, 13)
+    transition = t * TRANSITION_LENGTH
+    fairing = r_hub_c[-1] + (r_shaft - r_hub_c[-1]) * smooth_fraction(t)
+    nozzle_x = x_5 + t * NOZZLE_LENGTH
+    cone = r_hub_c[-1] * (1 - np.minimum(t / 0.82, 1)**1.6)
     return CoreLayout(
         x_3=x_3, x_4=x_4, x_5=x_5, x_9=x_9,
-        x_inner=[*x_c, x_3, x_3 + TRANSITION_LENGTH, x_4 - TRANSITION_LENGTH, x_4, x_5, x_5 + 0.6 * NOZZLE_LENGTH, x_9],
-        r_inner=[*r_hub_c, r_hub_c[-1], r_shaft, r_shaft, r_hub_c[-1], r_hub_c[-1], 0.0, 0.0],
-        x_outer=[*x_c, x_3, x_3 + TRANSITION_LENGTH, x_5, x_9],
-        r_outer=[*r_tip_c, r_tip_c[-1], r_case, r_case, r_exit],
+        x_inner=[*x_c, *(x_3 + transition), *(x_4 - transition[::-1]), *nozzle_x],
+        r_inner=[*r_hub_c, *fairing, *fairing[::-1], *cone],
+        x_outer=[*x_c, x_3, x_3 + TRANSITION_LENGTH, *nozzle_x],
+        r_outer=[*r_tip_c, r_tip_c[-1], r_case, *(r_case + (r_exit - r_case) * smooth_fraction(t))],
         rotors=rotors,
         stators=stators,
         heat=(x_3 + TRANSITION_LENGTH, x_4 - TRANSITION_LENGTH))

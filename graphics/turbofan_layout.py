@@ -8,7 +8,8 @@ bypass nozzle exit area. Nominal: every length outside the core, and the thickne
 import numpy as np
 
 from graphics.core_layout import COMBUSTOR_LENGTH, HEAT_EXCHANGER_LENGTH, centrifugal_core_layout, core_layout
-from graphics.engine_illustration import BODY, CASING, CASING_THICKNESS, FREESTREAM_LENGTH, EngineLayout, GasPath, gas_path
+from graphics.engine_illustration import (BODY, CASING_THICKNESS, FREESTREAM_LENGTH, EngineLayout, GasPath, gas_path,
+                                           inlet_profile, outer_shell, smooth_fraction)
 from subsystems.propulsion.shared_components.compressors.axial_compressor_sizing import AxialCompressorSizing
 from subsystems.propulsion.turbofans.single_spool_closed_cycle_nuclear_fuel_turbofan_specs import SingleSpoolClosedCycleNuclearTurbofanSpecs
 from subsystems.propulsion.turbofans.single_spool_open_cycle_liquid_fuel_turbofan_specs import SingleSpoolOpenCycleLiquidFuelTurbofanSpecs
@@ -54,7 +55,9 @@ def turbofan_layout(specs: TurbofanSpecs, sizing: AxialCompressorSizing | None =
     x_17 = core.x_3 + BYPASS_DUCT_AFT
     x_19 = x_17 + BYPASS_NOZZLE_LENGTH
 
-    front = gas_path(["0", "1", "2", "13"], [0.0, x_2, x_13], [0.0, fan.r_hub, fan.r_hub], [0.0, x_13], [fan.r_tip, fan.r_tip])
+    x, hub, wall = inlet_profile(x_2, specs.subsonic_inlet_geometry.r_lip, fan.r_hub, fan.r_tip)
+    front = gas_path(["0", "1", "2", "13"], [*x, x_2, x_13], [*hub, fan.r_hub, fan.r_hub],
+                     [*x, x_2, x_13], [*wall, fan.r_tip, fan.r_tip])
     core_path = gas_path(
         ["13", "25", "3", "4", "5", "9"],
         [x_13, *core.x_inner], [fan.r_hub, *core.r_inner],
@@ -68,7 +71,8 @@ def turbofan_layout(specs: TurbofanSpecs, sizing: AxialCompressorSizing | None =
     x_b = np.unique(np.concatenate([core_path.x[core_path.x <= x_19], [x_17, x_19]]))
     r_b_inner = np.interp(x_b, core_path.x, r_cowl)
     r_b_exit = float(np.sqrt(r_b_inner[-1]**2 + specs.bypass_nozzle.A_exit / np.pi))
-    bypass = GasPath(["13", "17", "19"], x_b, r_b_inner, np.interp(x_b, [x_13, x_17, x_19], [fan.r_tip, fan.r_tip, r_b_exit]))
+    fraction = smooth_fraction(np.clip((x_b - x_17) / (x_19 - x_17), 0, 1))
+    bypass = GasPath(["13", "17", "19"], x_b, r_b_inner, fan.r_tip + (r_b_exit - fan.r_tip) * fraction)
 
     x_nacelle = np.concatenate([front.x, bypass.x])
     r_nacelle = np.concatenate([front.r_outer, bypass.r_outer])
@@ -83,7 +87,7 @@ def turbofan_layout(specs: TurbofanSpecs, sizing: AxialCompressorSizing | None =
             (front.x, np.zeros_like(front.x), front.r_inner, BODY),
             (core_path.x, np.zeros_like(core_path.x), core_path.r_inner, BODY),
             (core_path.x, core_path.r_outer, r_cowl, BODY),
-            (x_nacelle, r_nacelle, r_nacelle + NACELLE_THICKNESS, CASING)],
+            outer_shell(x_nacelle, r_nacelle, NACELLE_THICKNESS)],
         rotors=[(x_2 + 0.02, x_13 - 0.04, front), *[(x_0, x_1, core_path) for x_0, x_1 in core.rotors]],
         stators=[(x_0, x_1, core_path) for x_0, x_1 in core.stators],
         rods=(*core.heat, core_path) if heat == "Reactor" else None,

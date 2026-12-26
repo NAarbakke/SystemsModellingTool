@@ -14,7 +14,7 @@ function SelectTrigger({ className, children, ...props }: React.ComponentProps<t
       data-slot="select-trigger"
       className={cn(
         "flex h-8 w-full cursor-pointer items-center justify-between gap-2 rounded-md border border-line bg-bg px-2.5 text-left text-[13px] text-fg [&>span]:truncate",
-        "hover:border-line-strong focus-visible:border-heat focus-visible:outline-none data-[state=open]:border-line-strong",
+        "hover:border-line-strong focus-visible:border-pin focus-visible:outline-none data-[state=open]:border-line-strong",
         className,
       )}
       {...props}
@@ -35,7 +35,7 @@ function SelectContent({ className, children, ...props }: React.ComponentProps<t
         position="popper"
         sideOffset={4}
         className={cn(
-          "z-50 w-[var(--radix-select-trigger-width)] overflow-hidden rounded-md border border-line-strong bg-surface-2 p-1 shadow-2xl shadow-shadow",
+          "z-50 max-h-[var(--radix-select-content-available-height)] w-[var(--radix-select-trigger-width)] overflow-hidden rounded-md border border-line-strong bg-surface-2 p-1 shadow-2xl shadow-shadow",
           className,
         )}
         {...props}
@@ -59,7 +59,7 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
     >
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator className="absolute right-2">
-        <CheckIcon className="size-3.5 text-heat" />
+        <CheckIcon className="size-3.5 text-pin" />
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   )

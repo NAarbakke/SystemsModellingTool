@@ -6,38 +6,27 @@ def solve_P_chamber(P_chamber_guess, rho_grain, a_coeff, n_coeff, A_burn, A_thro
     P_chamber = P_chamber_guess
     for _ in range(max_iter):
         r_dot_burn = a_coeff * (P_chamber**n_coeff)
-        #print(f"r_dot_burn:", r_dot_burn)
         m_dot_grain = rho_grain * A_burn * r_dot_burn
-        #print(f"m_dot_grain:", m_dot_grain)
         m_dot_nozzle = (P_chamber * A_throat) / c_star_theoretical                                #get mass flow out this way??
-        #print(f"m_dot_nozzle:", m_dot_nozzle)
 
         error = abs(m_dot_grain - m_dot_nozzle) / m_dot_grain
-        #print(f"error:", error)
         if error < tol:
             return P_chamber
         
         #N-R update
         dP = 0.01 * P_chamber
         r_dot_burn_dP = a_coeff * (P_chamber + dP)**n_coeff
-        #print(f"r_dot_burn_dP:", r_dot_burn_dP)
         m_dot_grain_dP = rho_grain * A_burn * r_dot_burn_dP
-        #print(f"m_dot_grain_dP:", m_dot_grain_dP)
         dm_dP = (m_dot_grain_dP - m_dot_grain) / dP
-        #print(f"dm_dp:", dm_dP)
         P_chamber += (m_dot_grain - m_dot_nozzle) / ((dm_dP + A_throat) / c_star_theoretical)     #does this make sense? works now after changing to +=
-        #print(f"P_c:", P_c)
     return P_chamber
 
 def solve_M_exit_2(exp_ratio, gamma, tol=1e-3):                                                                                                                                #N-R method - needs correction
     M = 1.2  #initial guess
     while True:
-        f = (1 / M) * ((2 / (gamma + 1)) * (1 + ((gamma - 1) / 2) * M**2))**((gamma + 1) / (2 * (gamma - 1))) - exp_ratio                                                                        
-        print(f"f:", f)                                     
+        f = (1 / M) * ((2 / (gamma + 1)) * (1 + ((gamma - 1) / 2) * M**2))**((gamma + 1) / (2 * (gamma - 1))) - exp_ratio                                                                                                           
         df_dM = -(1 / M**2) * ((2/(gamma + 1)) * (1 + ((gamma - 1) / 2) * M**2))**((gamma + 1) / (2 * (gamma - 1))) * (1 + ((gamma + 1) / (2 * (gamma - 1))) * (gamma - 1) * M**2)              #check
-        print(f"df_dM:", df_dM)
         M_new = M - (f / df_dM)
-        print(f"M_new:", M_new)
         error = (M_new - M) / M_new
         print(abs(error))
         if abs(error) < tol: 
@@ -50,7 +39,6 @@ def solve_M_exit(exp_ratio, gamma, tol=1e-3):                                   
         exp_ratio_calc = (1 / M) * ((2 / (gamma + 1)) * (1 + ((gamma - 1) / 2) * M**2))**((gamma + 1) / (2 * (gamma - 1)))
         error = (exp_ratio - exp_ratio_calc) / exp_ratio
         if abs(error) < tol:
-            #print(f"M_e:", M)
             return M
         M += 0.001
 

@@ -2,37 +2,39 @@
 
 /*
  * Design tokens, one set per theme (<html data-theme>, chosen in the Appearance menu; lib/appearance.ts).
- * --heat is the accent (static values, the hovered station); the total-temperature scale is in lib/appearance.ts.
+ * --heat is the static series colour. --pin identifies the selected station; the total-temperature scale is in lib/appearance.ts.
  * The drawing tokens (--rotor ... --annulus) paint the engine and compressor cross-sections.
  */
 :root,
-:root[data-theme="graphite"] {
+:root[data-theme="carbon"] {
   color-scheme: dark;
   --bg: #000000;
   --surface: #0a0a0a;
-  --surface-2: #111111;
-  --line: #1c1c1c;
-  --line-strong: #2e2e2e;
+  --surface-2: #171717;
+  --line: #272727;
+  --line-strong: #424242;
   --fg: #ededed;
-  --fg-2: #a1a1a1;
-  --fg-3: #666666;
+  --fg-2: #c2c2c2;
+  --fg-3: #999999;
   --heat: #ff8a3d;
   --heat-soft: rgb(255 138 61 / 0.12);
   --good: #3ecf8e;
   --bad: #ff5f56;
   --shadow: rgb(0 0 0 / 0.9);
 
-  --rotor: rgb(237 237 237 / 0.55);
-  --stator: rgb(237 237 237 / 0.18);
-  --body: #111111;
-  --body-line: #262626;
-  --casing: #2a2a2a;
-  --casing-line: #3a3a3a;
-  --dots: #1d1d1d;
+  --rotor: rgb(237 237 237 / 0.83);
+  --stator: rgb(237 237 237 / 0.38);
+  --body: #1d1d1d;
+  --body-line: #545454;
+  --casing: #383838;
+  --casing-line: #707070;
+  --dots: #252525;
   --rods: rgb(255 255 255 / 0.22);
   --liner: rgb(255 255 255 / 0.45);
-  --annulus: rgb(255 138 61 / 0.07);
+  --annulus: #181818;
 
+  --pin: light-dark(#0759bd, #70b8ff);
+  --compare: light-dark(#7230b5, #c59aff);
   --app-sans: "Geist Variable", system-ui, sans-serif;
   --app-mono: "Geist Mono Variable", ui-monospace, monospace;
 }
@@ -46,8 +48,8 @@
   --line-strong: #d0d0d6;
   --fg: #18181b;
   --fg-2: #52525b;
-  --fg-3: #8a8a93;
-  --heat: #e8590c;
+  --fg-3: #696970;
+  --heat: #ba4100;
   --heat-soft: rgb(232 89 12 / 0.10);
   --good: #16a34a;
   --bad: #dc2626;
@@ -65,34 +67,6 @@
   --annulus: rgb(232 89 12 / 0.08);
 }
 
-:root[data-theme="aurora"] {
-  color-scheme: dark;
-  --bg: #07071a;
-  --surface: #0d0d26;
-  --surface-2: #141433;
-  --line: #1f1f45;
-  --line-strong: #2f2f63;
-  --fg: #e9e7ff;
-  --fg-2: #a7a4d6;
-  --fg-3: #6b68a0;
-  --heat: #22d3ee;
-  --heat-soft: rgb(34 211 238 / 0.12);
-  --good: #34d399;
-  --bad: #fb7185;
-  --shadow: rgb(2 2 12 / 0.9);
-
-  --rotor: rgb(233 231 255 / 0.55);
-  --stator: rgb(233 231 255 / 0.18);
-  --body: #0f0f2e;
-  --body-line: #26265a;
-  --casing: #222250;
-  --casing-line: #34346e;
-  --dots: #1a1a40;
-  --rods: rgb(233 231 255 / 0.25);
-  --liner: rgb(233 231 255 / 0.45);
-  --annulus: rgb(167 139 250 / 0.10);
-}
-
 :root[data-theme="academic"] {
   color-scheme: light;
   --bg: #f6f1e7;
@@ -102,7 +76,7 @@
   --line-strong: #c9bca2;
   --fg: #1f1a14;
   --fg-2: #4d4337;
-  --fg-3: #8a7d6a;
+  --fg-3: #72624e;
   --heat: #8c1d18;
   --heat-soft: rgb(140 29 24 / 0.08);
   --good: #2f6b3a;
@@ -121,35 +95,9 @@
   --annulus: rgb(140 29 24 / 0.06);
 }
 
-:root[data-theme="blueprint"] {
-  color-scheme: dark;
-  --bg: #0b2545;
-  --surface: #0e2c52;
-  --surface-2: #12355f;
-  --line: rgb(230 240 255 / 0.12);
-  --line-strong: rgb(230 240 255 / 0.24);
-  --fg: #e6f0ff;
-  --fg-2: #a9c1e3;
-  --fg-3: #6f8fbb;
-  --heat: #ffd166;
-  --heat-soft: rgb(255 209 102 / 0.14);
-  --good: #6ee7b7;
-  --bad: #ff8a80;
-  --shadow: rgb(3 14 30 / 0.8);
-
-  --rotor: rgb(230 240 255 / 0.60);
-  --stator: rgb(230 240 255 / 0.20);
-  --body: #0d2b50;
-  --body-line: rgb(230 240 255 / 0.55);
-  --casing: #12355f;
-  --casing-line: rgb(230 240 255 / 0.55);
-  --dots: rgb(230 240 255 / 0.10);
-  --rods: rgb(230 240 255 / 0.30);
-  --liner: rgb(230 240 255 / 0.55);
-  --annulus: rgb(255 209 102 / 0.08);
-}
-
 @theme inline {
+  --color-pin: var(--pin);
+  --color-compare: var(--compare);
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
@@ -173,13 +121,16 @@
     font-feature-settings: "ss01", "cv11";
     transition: background-color 150ms, color 150ms;
   }
+  :focus-visible { outline: 2px solid var(--pin); outline-offset: 2px; }
+  * { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+  button:not(:disabled), select, summary { cursor: pointer; }
   ::selection { background: var(--heat-soft); color: var(--fg); }
 }
 
 /* Small uppercase mono label used for section and group headings */
 @utility eyebrow {
   font-family: var(--app-mono);
-  font-size: 11px;
+  font-size: 11.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--fg-3);
@@ -188,4 +139,41 @@
 @utility tabular {
   font-family: var(--app-mono);
   font-variant-numeric: tabular-nums;
+}
+
+@utility icon-button {
+  @apply grid size-8 shrink-0 place-items-center rounded-md text-fg-2 transition-colors hover:bg-surface-2 hover:text-fg;
+}
+@utility action {
+  @apply inline-flex h-8 shrink-0 items-center justify-center gap-2 rounded-md border border-line-strong bg-surface px-2.5 text-xs font-medium text-fg-2 transition-colors hover:bg-surface-2 hover:text-fg disabled:opacity-50;
+}
+
+.input-number { appearance: textfield; }
+.input-number::-webkit-inner-spin-button, .input-number::-webkit-outer-spin-button { appearance: none; }
+@media (pointer: coarse) {
+  .icon-button, .action, [data-slot="select-trigger"] { min-height: 40px; min-width: 40px; }
+  [data-slot="slider"], [data-slot="toggle-group-item"] { min-height: 38px; }
+  .station-readout select, .station-readout button { min-height: 40px; }
+  .station-readout select { font-size: 16px; }
+  [data-slot="slider-thumb"] { width: 16px; height: 16px; }
+  .input-number { min-height: 38px; font-size: 16px; }
+}
+
+.flow-grid { display:grid; grid-template-columns:minmax(0,1fr) 302px; align-items:start; }
+.station-rail { grid-area:1 / 2 / 3 / 3; align-self:stretch; border-left:1px solid var(--line); }
+.station-readout { position:sticky; top:56px; max-height:calc(100dvh - 56px); overflow:auto; }
+.station-readout th, .station-readout td { padding:9px 0; }
+.station-readout tbody tr { border-top:1px solid var(--line); }
+.station-readout th:first-child { font:400 12.5px var(--app-sans); text-align:left; color:var(--fg-2); }
+.station-readout th span { color:var(--fg-3); font-size:12px; }
+@container (max-width: 894px) {
+  .flow-grid { display:block; }
+  .station-rail { border-left:0; border-top:1px solid var(--line); }
+  .station-readout { position:static; max-height:none; }
+}
+@container (min-width: 620px) and (max-width: 894px) {
+  .station-readout { display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap:30px; align-content:start; }
+  .station-readout > * { grid-column:1; }
+  .station-readout table { grid-area:1 / 2 / 7 / 3; margin-top:0; }
+  .station-readout th, .station-readout td { padding:5px 0; }
 }

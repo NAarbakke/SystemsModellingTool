@@ -13,16 +13,17 @@ export function AppearanceMenu({ value, onChange }: { value: Appearance; onChang
     <DropdownMenu.Root>
       <DropdownMenu.Trigger
         title="Theme and font"
-        className="tabular flex h-7 cursor-pointer items-center gap-2 rounded-md border border-line px-2.5 text-[12px] text-fg-2 transition-colors outline-none hover:border-line-strong hover:text-fg data-[state=open]:border-line-strong data-[state=open]:text-fg"
+        aria-label={`Appearance · ${theme.label}`}
+        className="action"
       >
         <PaletteIcon className="size-3.5" />
-        {theme.label}
+        <span className="hidden min-[860px]:inline">{theme.label}</span>
       </DropdownMenu.Trigger>
 
       <DropdownMenu.Portal>
         <DropdownMenu.Content
           align="end" sideOffset={6}
-          className="z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] w-[300px] overflow-y-auto rounded-lg border border-line-strong bg-surface-2 p-1.5 text-fg shadow-2xl shadow-shadow"
+          className="z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] w-[min(300px,95vw)] overflow-y-auto rounded-lg border border-line-strong bg-surface-2 p-1.5 text-fg shadow-2xl shadow-shadow"
         >
           <DropdownMenu.Label className="eyebrow px-2 pt-1.5 pb-2">Theme</DropdownMenu.Label>
           <DropdownMenu.RadioGroup value={value.theme} onValueChange={(theme) => onChange({ ...value, theme })}>
@@ -70,7 +71,7 @@ function Item({ value, children }: { value: string; children: ReactNode }) {
       onSelect={(e) => e.preventDefault()}        // keep the menu open to compare choices
       className="flex cursor-pointer items-center gap-3 rounded-md py-1.5 pr-2 pl-7 outline-none relative data-[highlighted]:bg-surface data-[state=checked]:text-fg"
     >
-      <DropdownMenu.ItemIndicator className="absolute left-2 text-heat">
+      <DropdownMenu.ItemIndicator className="absolute left-2 text-pin">
         <CheckIcon className="size-3.5" />
       </DropdownMenu.ItemIndicator>
       {children}

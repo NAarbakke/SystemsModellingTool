@@ -1,99 +1,95 @@
+import { useState } from "react"
+import { ChevronDown, RotateCcw, SlidersHorizontal, X } from "lucide-react"
 import type { EngineDef, InputDef, Value } from "@/lib/api"
-import { fmt } from "@/lib/format"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Slider } from "@/components/ui/slider"
 
 interface Props {
-  engines: EngineDef[]
   engine: EngineDef
   values: Record<string, Value>
-  onEngine: (id: string) => void
   onChange: (key: string, value: Value) => void
   onReset: () => void
+  onClose: () => void
 }
 
-/* Engine picker and every input, grouped by component. A heat dot marks values changed from the specification. */
-export function Sidebar({ engines, engine, values, onEngine, onChange, onReset }: Props) {
+export function Sidebar({ engine, values, onChange, onReset, onClose }: Props) {
   const changed = (i: InputDef) => values[i.key] !== i.default
-  const nChanged = engine.inputs.flatMap((g) => g.items).filter(changed).length
-
+  const nChanged = engine.inputs.flatMap(g => g.items).filter(changed).length
   return (
-    <aside className="flex h-full w-[288px] flex-col border-r border-line bg-surface">
-      <div className="border-b border-line p-4">
-        <div className="eyebrow mb-2.5">Engine</div>
-        <Select value={engine.id} onValueChange={onEngine}>
-          <SelectTrigger><SelectValue /></SelectTrigger>
-          <SelectContent>
-            {engines.map((e) => <SelectItem key={e.id} value={e.id}>{e.label}</SelectItem>)}
-          </SelectContent>
-        </Select>
+    <aside aria-label="Engine inputs" className="flex h-full flex-col border-r border-line bg-surface">
+      <div className="flex h-14 shrink-0 items-center gap-2.5 border-b border-line px-5">
+        <SlidersHorizontal size={16} />
+        <h2 className="text-sm font-semibold">Inputs</h2>
+        <button className="icon-button ml-auto" aria-label="Close inputs" title="Close inputs (Ctrl+B)" onClick={onClose}><X size={16} /></button>
       </div>
-
-      <div className="flex-1 overflow-y-auto px-4 pb-6">
-        {engine.inputs.map(({ group, items }) => (
-          <section key={group} className="border-b border-line py-4 last:border-b-0">
-            <h3 className="eyebrow mb-3">{group}</h3>
-            <div className="space-y-3.5">
-              {items.map((i) => (
-                <Control key={i.key} input={i} value={values[i.key]} changed={changed(i)} onChange={(v) => onChange(i.key, v)} />
-              ))}
-            </div>
-          </section>
-        ))}
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        {engine.inputs.map(({ group, items }) => {
+          const count = items.filter(changed).length
+          return (
+            <details key={group} open className="group/section border-b border-line last:border-b-0">
+              <summary className="flex list-none items-center gap-2 px-5 py-3 text-[13px] font-semibold hover:bg-surface-2">
+                {group}
+                {!!count && <span className="text-xs font-normal text-pin">{count} changed</span>}
+                <ChevronDown size={14} className="ml-auto -rotate-90 text-fg-3 group-open/section:rotate-0" />
+              </summary>
+              <div className="space-y-2 px-5 pb-3">
+                {items.map(i => <Control key={i.key} group={group} input={i} value={values[i.key]} onChange={v => onChange(i.key, v)} />)}
+              </div>
+            </details>
+          )
+        })}
       </div>
-
-      <div className="flex items-center justify-between border-t border-line px-4 py-3 text-[12px]">
-        <span className="text-fg-3">
-          {nChanged === 0 ? "SKYF specification" : `${nChanged} changed from SKYF spec`}
-        </span>
-        <button
-          onClick={onReset}
-          disabled={nChanged === 0}
-          className="cursor-pointer rounded-md border border-line px-2 py-1 text-fg-2 transition-colors hover:border-line-strong hover:text-fg disabled:cursor-default disabled:opacity-40"
-        >
-          Reset
-        </button>
+      <div className="flex items-center justify-between border-t border-line px-5 py-3 text-xs">
+        <span className="text-fg-2">{nChanged ? `${nChanged} changed${nChanged === 1 ? " input" : " inputs"}` : "SKYF defaults"}</span>
+        <button onClick={onReset} disabled={!nChanged} className="action disabled:opacity-40"><RotateCcw size={13} />Reset all</button>
       </div>
     </aside>
   )
 }
 
-function Control({ input, value, changed, onChange }: {
-  input: InputDef; value: Value; changed: boolean; onChange: (v: Value) => void
+function Control({ group, input, value, onChange }: {
+  group: string; input: InputDef; value: Value; onChange: (v: Value) => void
 }) {
-  const label = (
-    <span className="flex items-center gap-1.5 text-[12.5px] text-fg-2">
-      {input.label}
-      {changed && <span className="size-1.5 rounded-full bg-heat" title={`Spec: ${input.default}`} />}
-    </span>
-  )
-
-  if (input.options) {
-    return (
-      <div className="space-y-1.5">
-        {label}
-        <Select value={String(value)} onValueChange={onChange}>
-          <SelectTrigger><SelectValue /></SelectTrigger>
-          <SelectContent>
-            {input.options.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}
-          </SelectContent>
-        </Select>
-      </div>
-    )
-  }
-
+  const [draft, setDraft] = useState<string | null>(null)
+  const { key, label, options, lo, hi, step } = input
+  const name = `${group} · ${label}`
+  const id = `input-${key}`
+  const spec = options?.find(o => o.value === input.default)?.label ?? input.default
+  const invalid = draft != null && (!draft.trim() || !Number.isFinite(Number(draft)) || Number(draft) < lo || Number(draft) > hi)
   return (
     <div>
-      <div className="flex items-baseline justify-between">
-        {label}
-        <span className={changed ? "tabular text-[12px] text-heat" : "tabular text-[12px] text-fg"}>{fmt(Number(value))}</span>
+      <div className="flex items-center justify-between gap-2">
+        <label htmlFor={id} className="text-[12.5px] leading-4 text-fg-2">{label.replace(" [", "\u00a0[")}</label>
+        {!options && <input
+          id={id} aria-label={name} type="number" step="any" min={lo} max={hi}
+          className="input-number tabular h-6.5 w-[70px] shrink-0 rounded-md border border-line bg-bg px-1.5 text-right text-xs hover:border-line-strong focus:border-pin aria-invalid:border-bad"
+          value={draft ?? value} aria-invalid={invalid} aria-describedby={invalid ? id + "-error" : undefined}
+          title={`${lo} – ${hi} · Default ${spec}`}
+          onChange={e => {
+            const { value: text, valueAsNumber: n } = e.target
+            setDraft(text)
+            if (n >= lo && n <= hi && n !== value) onChange(n)
+          }}
+          onBlur={() => setDraft(null)}
+          onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur() }}
+        />}
       </div>
-      <Slider
-        data-changed={changed}
-        min={input.lo} max={input.hi} step={input.step}
-        value={[Number(value)]}
-        onValueChange={([v]) => onChange(v)}
-      />
+      {options ? (
+        <Select value={String(value)} onValueChange={onChange}>
+          <SelectTrigger id={id} aria-label={name} className="mt-1.5"><SelectValue /></SelectTrigger>
+          <SelectContent>{options.map(o => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent>
+        </Select>
+      ) : (
+        <Slider aria-label={name} data-changed={value !== input.default} min={lo} max={hi} step={step}
+          value={[Number(value)]} onValueChange={([v]) => { setDraft(null); onChange(v) }} />
+      )}
+      {invalid && <div id={id + "-error"} role="alert" className="text-xs text-bad">Enter a value from {lo} to {hi}.</div>}
+      {value !== input.default && (
+        <button type="button" className="flex items-center gap-1.5 py-1 text-xs text-pin hover:underline"
+          aria-label={`Reset ${name} to ${spec}`} onClick={() => { setDraft(null); onChange(input.default) }}>
+          <RotateCcw size={12} /> Restore {spec}
+        </button>
+      )}
     </div>
   )
 }

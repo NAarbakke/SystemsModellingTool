@@ -86,6 +86,24 @@ cd interface\gui\react && npm install && npm run build
 While editing the site, keep the API running and use `npm run dev` in its folder
 (http://localhost:5173/react/) for instant reload.
 
+### Using the dashboard
+
+Choose an engine in the header. Drag the sliders or type values in the left
+panel. Changed inputs show their original values and individual reset controls.
+**Ctrl+B** (or **Cmd+B**) toggles the inputs. On narrow screens the panel opens
+over the dashboard.
+
+Hover to inspect a station, then click a number or plot point to pin its readings.
+With a station button focused, use left and right to move along its stream and
+up and down to switch between bypass and core. **Compare stations** holds the
+first station while you select the second. **Lock axes** holds the vertical plot
+scales while the inputs change. A gap or dash means the value is unavailable.
+
+The schematic uses model dimensions for the inlet radius, axial compressor,
+fan, reactor length and nozzle exit areas where available. The other lengths,
+blade shapes and fairings are illustrative. Select a compressor stage in the
+drawing or table to see its dimensions in millimetres.
+
 PDF engine reports (design point, station flow state, compressor, off-design sweeps) are
 LaTeX with pgfplots figures; they need TeX Live (`latexmk`, `xelatex`) on PATH:
 

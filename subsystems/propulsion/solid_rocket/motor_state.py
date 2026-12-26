@@ -12,10 +12,6 @@ class MotorState:
     """
     time: float                     # Elapsed time [s]
     chamber: FlowState              # Chamber conditions
+    grain: GrainState
     throat: FlowState               # Nozzle throat conditions
     exit: FlowState                 # Nozzle exit plane conditions
-
-    # Grain regression state
-    r_burn: float               # Regression depth [m]
-    A_burn: float               # Burn area [m^2]
-    r_dot_burn: float           # Burn rate [m/s]

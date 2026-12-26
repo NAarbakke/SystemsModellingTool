@@ -32,10 +32,10 @@ function ToggleGroupItem({ className, ...props }: React.ComponentProps<typeof To
     <ToggleGroupPrimitive.Item
       data-slot="toggle-group-item"
       className={cn(
-        "cursor-pointer text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-heat",
+        "cursor-pointer text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-pin",
         variant === "segment"
           ? "flex-1 rounded-md px-3 py-1.5 text-fg-3 hover:text-fg-2 data-[state=on]:bg-surface-2 data-[state=on]:text-fg data-[state=on]:shadow-[inset_0_0_0_1px_var(--line-strong)]"
-          : "rounded-full border border-line px-3 py-1 font-mono text-[11px] tracking-wide text-fg-3 uppercase hover:border-line-strong hover:text-fg-2 data-[state=on]:border-fg-3 data-[state=on]:text-fg",
+          : "rounded-md border border-transparent px-2.5 py-1 text-[12px] font-medium text-fg-3 hover:bg-surface-2 hover:text-fg data-[state=on]:border-line-strong data-[state=on]:bg-surface-2 data-[state=on]:text-fg",
         className,
       )}
       {...props}

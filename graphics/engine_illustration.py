@@ -59,3 +59,28 @@ def gas_path(stations: list[str], x_inner, r_inner, x_outer, r_outer) -> GasPath
     x_0, x_1 = max(x_inner[0], x_outer[0]), min(x_inner[-1], x_outer[-1])
     x = np.unique(np.concatenate([np.linspace(x_0, x_1, int(60 * (x_1 - x_0)) + 2), x_inner, x_outer]))
     return GasPath(stations, x, np.interp(x, x_inner, r_inner), np.interp(x, x_outer, r_outer))
+
+
+def smooth_fraction(t):
+    """Rounded transitions between fixed end sections in the illustration."""
+    return t * t * (3 - 2 * t)
+
+
+def inlet_profile(length: float, lip: float, hub: float, tip: float):
+    """Rounded intake lip and spinner. Omit the face itself, supplied by the next section."""
+    t = np.linspace(0, 1, 25)
+    # Smoothly meet the face. Keep the illustrative spinner clear of the wall at small lip radii.
+    r_inner = hub * np.sqrt(1 - np.clip((1 - t) / 0.88, 0, 1)**2)
+    r_outer = lip + (tip - lip) * smooth_fraction(t)
+    r_outer -= 0.04 * min(lip, tip) * np.sin(np.pi * np.sqrt(t))**2
+    r_inner = np.minimum(r_inner, r_outer * 0.95)
+    return length * t[:-1], r_inner[:-1], r_outer[:-1]
+
+
+def outer_shell(x: np.ndarray, radius: np.ndarray, thickness: float):
+    """Nominal nacelle with a rounded leading edge, raised shoulder and tapered trailing edge."""
+    t = x / x[-1]
+    shoulder = 1.0 + 2.2 * (1 - smooth_fraction(np.minimum(t / 0.78, 1)))
+    lip = np.sqrt(1 - np.maximum(0, 1 - x / (7 * thickness))**2)
+    taper = 1 - 0.8 * smooth_fraction(np.clip((t - 0.75) / 0.25, 0, 1))
+    return x, radius, radius + thickness * shoulder * lip * taper, CASING

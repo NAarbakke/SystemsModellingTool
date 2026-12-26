@@ -15,26 +15,20 @@ export interface Theme {
 
 // Dark backgrounds: cold gas near-black, hot gas white
 const EMBER: HeatStops = [
-  [0.0, [38, 20, 12]], [0.35, [122, 46, 14]], [0.65, [224, 86, 27]], [0.85, [255, 157, 77]], [1.0, [255, 227, 179]]]
+  [0.0, [77, 41, 23]], [0.35, [157, 65, 24]], [0.65, [224, 86, 27]], [0.85, [255, 157, 77]], [1.0, [255, 227, 179]]]
 // Light backgrounds: cold gas pale, hot gas deep red
 const PAPER_HEAT: HeatStops = [
   [0.0, [253, 240, 222]], [0.35, [252, 190, 120]], [0.65, [234, 96, 30]], [0.85, [190, 40, 30]], [1.0, [120, 18, 24]]]
 const SEPIA_HEAT: HeatStops = [
   [0.0, [240, 230, 210]], [0.35, [214, 176, 128]], [0.65, [178, 92, 52]], [0.85, [140, 40, 36]], [1.0, [92, 18, 24]]]
-const PLASMA: HeatStops = [
-  [0.0, [22, 14, 58]], [0.35, [104, 36, 158]], [0.65, [214, 56, 124]], [0.85, [248, 140, 64]], [1.0, [250, 230, 120]]]
 
 export const THEMES: Theme[] = [
-  { id: "graphite", label: "Graphite", description: "Monochrome on black", font: "geist",
+  { id: "carbon", label: "Carbon Black", description: "Black, Geist and neutral greys", font: "geist",
     swatch: ["#000000", "#ededed", "#ff8a3d"], heat: EMBER },
   { id: "daylight", label: "Daylight", description: "Light, clean", font: "inter",
     swatch: ["#fafafa", "#18181b", "#e8590c"], heat: PAPER_HEAT },
-  { id: "aurora", label: "Aurora", description: "Modern, deep indigo", font: "grotesk",
-    swatch: ["#07071a", "#e9e7ff", "#22d3ee"], heat: PLASMA },
   { id: "academic", label: "Academic", description: "Paper, serif, journal figure", font: "serif",
     swatch: ["#f6f1e7", "#1f1a14", "#8c1d18"], heat: SEPIA_HEAT },
-  { id: "blueprint", label: "Blueprint", description: "Drafting table", font: "plex",
-    swatch: ["#0b2545", "#e6f0ff", "#ffd166"], heat: EMBER },
 ]
 
 export interface Font {
@@ -59,7 +53,7 @@ export const THEME_FONT = "theme"               // font id meaning "the theme's 
 export interface Appearance { theme: string; font: string }
 
 const KEY = "appearance"
-const DEFAULT: Appearance = { theme: "graphite", font: THEME_FONT }
+const DEFAULT: Appearance = { theme: "carbon", font: THEME_FONT }
 
 export function loadAppearance(): Appearance {
   try {

@@ -1,81 +1,74 @@
 import type { Compressor } from "@/lib/api"
-import { bandPath, linear } from "@/lib/chart"
+import { bandPath, bladePath, linear, niceTicks } from "@/lib/chart"
 import { fmt } from "@/lib/format"
 import { useWidth } from "@/lib/useWidth"
 
-const M = { side: 56, top: 56, bottom: 40 }
-const MAX_H = 320           // [px] tallest drawing; wider compressors shrink to fit, always true to shape
-const CASING = 0.008        // [m] nominal
-
-interface Props {
+export interface StageProps {
   compressor: Compressor
   stage: number | null
+  selected: number | null
   onStage: (stage: number | null) => void
+  onPick: (stage: number) => void
 }
 
-/* Sized axial compressor as a to-scale half section: annulus, blade rows and stage boundaries. */
-export function CompressorChart({ compressor: c, stage, onStage }: Props) {
+export function CompressorChart({ compressor: c, stage, onStage, onPick }: StageProps) {
   const [ref, width] = useWidth<HTMLDivElement>()
-
-  const rTop = Math.max(...c.annulus.hi) + CASING + 0.01
-  const ppm = Math.min((width - 2 * M.side) / c.length, MAX_H / rTop)     // [px/m] same both ways
-  const x0 = (width - c.length * ppm) / 2                                  // centred
-  const sx = linear(0, c.length, x0, x0 + c.length * ppm)
-  const plotH = rTop * ppm
-  const sy = (r: number) => M.top + plotH - r * ppm
-  const height = M.top + plotH + M.bottom
-
-  const hub = { x: c.annulus.x, lo: c.annulus.x.map(() => 0), hi: c.annulus.lo }
-  const casing = { x: c.annulus.x, lo: c.annulus.hi, hi: c.annulus.hi.map((r) => r + CASING) }
-  const rTicks = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6].filter((r) => r <= rTop)
-
+  const maxRadius = Math.max(...c.annulus.hi) + .008
+  const ppm = Math.min(Math.max(1,width-76) / c.length, 280 / maxRadius)
+  const x0 = (width-c.length*ppm)/2 + 12
+  const sx = linear(0, c.length, x0, x0+c.length*ppm)
+  const baseline = 72 + maxRadius * ppm
+  const sy = (r: number) => baseline-r*ppm
+  const hub = { x:c.annulus.x, lo:c.annulus.x.map(() => 0), hi:c.annulus.lo }
+  const casing = { x:c.annulus.x, lo:c.annulus.hi, hi:c.annulus.hi.map(r=>r+.008) }
+  const current = stage == null ? null : c.stages[stage]
+  const span = stage == null ? null : c.spans[stage+1]
+  const compact = c.spans.some(s => sx(s.x1) - sx(s.x0) < 28)
+  const mid = sx(c.length / 2)
   return (
     <div ref={ref} className="w-full">
+      <div className="flex flex-wrap justify-between gap-2 px-1 text-xs text-fg-2">
+        <span>Radius (mm)</span>
+        <span>Axial length {fmt(c.length*1000)} mm →</span>
+      </div>
       {width > 0 && (
-        <svg width={width} height={height} className="block select-none" onPointerLeave={() => onStage(null)}>
-          <defs>
-            <pattern id="dots-c" width="14" height="14" patternUnits="userSpaceOnUse">
-              <circle cx="1" cy="1" r="0.7" fill="var(--dots)" />
-            </pattern>
-          </defs>
-          <rect x={sx(0)} y={M.top} width={c.length * ppm} height={plotH} fill="url(#dots-c)" />
-
-          {c.spans.map((s, i) => {
-            const n = i - 1                                         // spans: IGV, stages..., EGV
-            const isStage = n >= 0 && n < c.stages.length
+        <svg width={width} height={baseline+32} className="block select-none" role="img" aria-label="Compressor half section from inlet to exit"
+          onPointerLeave={() => onStage(null)}>
+          <path d={bandPath(c.annulus,sx,sy)} fill="var(--annulus)" />
+          {c.stators.map((b,i) => <path key={i} d={bladePath(b,sx,sy,false)} fill="var(--stator)" />)}
+          {c.rotors.map((b,i) => <path key={i} d={bladePath(b,sx,sy,true)} fill="var(--rotor)" />)}
+          <path d={bandPath(hub,sx,sy)} fill="var(--body)" stroke="var(--body-line)" />
+          <path d={bandPath(casing,sx,sy)} fill="var(--casing)" stroke="var(--casing-line)" />
+          <line x1={x0-6} x2={sx(c.length)+8} y1={baseline} y2={baseline} stroke="var(--casing-line)" strokeDasharray="8 4 2 4" />
+          <g className="text-xs" fill="var(--fg-2)" textAnchor="middle">
+            <text x={mid} y={baseline+20}>Centreline</text>
+            {maxRadius*ppm > 80 && <text x={mid} y={sy(Math.min(...c.annulus.lo)/2)}>Hub</text>}
+            <text x={mid} y={64}>Casing</text>
+          </g>
+          {niceTicks(0,maxRadius*1000,Math.max(1,Math.floor(maxRadius*ppm/42))).map(r => (
+            <text key={r} x={x0-9} y={sy(r/1000)} textAnchor="end" dominantBaseline="middle" className="tabular text-xs" fill="var(--fg-3)">{r}</text>
+          ))}
+          {c.spans.map((s,i) => {
+            const n = i-1, isStage = n >= 0 && n < c.stages.length
             const on = isStage && n === stage
-            const mid = (sx(s.x0) + sx(s.x1)) / 2
+            const x = sx(s.x0), w = sx(s.x1)-x
+            const label = isStage ? `S${n+1}` : s.name
             return (
-              <g key={s.name} onPointerEnter={() => onStage(isStage ? n : null)}>
-                <rect x={sx(s.x0)} y={M.top - 44} width={sx(s.x1) - sx(s.x0)} height={plotH + 44} fill={on ? "var(--heat-soft)" : "transparent"} />
-                <line x1={sx(s.x0)} x2={sx(s.x0)} y1={M.top - 44} y2={M.top + plotH} stroke="var(--line)" />
-                <text x={mid} y={M.top - 28} textAnchor="middle" className="font-mono text-[10px] tracking-[0.06em] uppercase" fill={on ? "var(--heat)" : "var(--fg-3)"}>
-                  {isStage ? `S${n + 1}` : s.name}
-                </text>
-                <text x={mid} y={M.top - 13} textAnchor="middle" className="tabular text-[11px]" fill={on ? "var(--fg)" : "var(--fg-2)"}>
-                  {Math.round((s.x1 - s.x0) * 1e3)}
-                </text>
+              <g key={s.name} className={isStage ? "cursor-pointer" : ""}
+                onPointerEnter={e => { if (e.pointerType === "mouse") onStage(isStage ? n : null) }}
+                onClick={() => { if (isStage) onPick(n) }}>
+                <title>{isStage ? s.name : i ? "Exit guide vane" : "Inlet guide vane"}</title>
+                <rect x={x} y={7} width={w} height={baseline-7} fill={on ? "var(--pin)" : "transparent"} fillOpacity=".12" />
+                <line x1={x} x2={x} y1={7} y2={baseline} stroke="var(--line-strong)" strokeDasharray="2 4" />
+                {(!compact || (isStage && w > 23)) && <text x={x+w/2} y={23} textAnchor="middle" className="tabular text-xs" fill={on ? "var(--pin)" : "var(--fg)"}>{label}</text>}
+                {w > 32 && <text x={x+w/2} y={41} textAnchor="middle" className="tabular text-xs" fill="var(--fg-2)">{fmt((s.x1-s.x0)*1000,3)}</text>}
               </g>
             )
           })}
-          <line x1={sx(c.length)} x2={sx(c.length)} y1={M.top - 44} y2={M.top + plotH} stroke="var(--line)" />
-
-          <g pointerEvents="none">
-            <path d={bandPath(c.annulus, sx, sy)} fill="var(--annulus)" />
-            {c.stators.map((b, i) => <path key={`s${i}`} d={bandPath(b, sx, sy)} fill="var(--stator)" />)}
-            {c.rotors.map((b, i) => <path key={`r${i}`} d={bandPath(b, sx, sy)} fill="var(--rotor)" />)}
-            <path d={bandPath(hub, sx, sy)} fill="var(--body)" stroke="var(--body-line)" strokeWidth={0.75} />
-            <path d={bandPath(casing, sx, sy)} fill="var(--casing)" stroke="var(--casing-line)" strokeWidth={0.75} />
-            <line x1={sx(0) - 12} x2={sx(c.length) + 12} y1={sy(0)} y2={sy(0)} stroke="var(--line-strong)" strokeDasharray="8 4 2 4" />
-          </g>
-
-          {rTicks.map((r) => (
-            <text key={r} x={sx(0) - 10} y={sy(r)} textAnchor="end" dominantBaseline="middle" className="tabular text-[10px]" fill="var(--fg-3)">{r.toFixed(1)}</text>
-          ))}
-          <text x={sx(0) - 10} y={M.top - 13} textAnchor="end" className="font-mono text-[10px]" fill="var(--fg-3)">mm</text>
-          <text x={sx(0)} y={height - 12} className="font-mono text-[10px]" fill="var(--fg-3)">
-            Radius [m] · axial lengths [mm] · flow left to right · {fmt(c.length * 1e3, 3)} mm face to EGV exit
-          </text>
+          {current && span && (
+            <path pointerEvents="none" stroke="var(--pin)" fill="none" strokeWidth="1.5"
+              d={`M${sx(span.x0)} ${sy(current.r_hub)}h-4h8h-4V${sy(current.r_tip)}h-4h8 M${sx(span.x0)} 48H${sx(span.x1)}`} />
+          )}
         </svg>
       )}
     </div>

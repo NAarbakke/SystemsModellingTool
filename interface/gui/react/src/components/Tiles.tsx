@@ -1,23 +1,30 @@
 import type { Tile } from "@/lib/api"
-import { cn } from "@/lib/utils"
+import { useWidth } from "@/lib/useWidth"
+import { Help } from "./Help"
 
-/* One bordered strip split by hairlines (the 1px gap shows the line colour behind the cells). */
-export function Tiles({ tiles, className }: { tiles: Tile[]; className?: string }) {
+/* Use complete rows, including on engines with five or eight metrics. */
+export function Tiles({ tiles }: { tiles: Tile[] }) {
+  const [ref, width] = useWidth<HTMLDivElement>()
+  const cols = width >= tiles.length * 142 ? tiles.length
+    : width >= Math.ceil(tiles.length / 2) * 142 ? Math.ceil(tiles.length / 2) : 2
   return (
-    <div className={cn("flex flex-wrap gap-px overflow-hidden rounded-xl border border-line bg-line", className)}>
-      {tiles.map((t) => (
-        <div key={t.label} className={cn("min-w-[150px] flex-1 bg-surface px-4 py-3.5", t.hero && "min-w-[300px] flex-[2] bg-[radial-gradient(120%_140%_at_0%_0%,var(--heat-soft),transparent_60%),var(--surface)]")}>
-          <div className="text-[12px] text-fg-3">{t.label}</div>
-          <div className={cn("mt-1.5 flex items-baseline gap-1.5 leading-none tabular-nums", t.hero ? "text-[44px] font-medium tracking-[-0.03em]" : "text-[24px] tracking-tight")}>
+    <div ref={ref} className="grid gap-px overflow-hidden rounded-xl border border-line bg-line" style={{ gridTemplateColumns: `repeat(${cols},minmax(0,1fr))` }}>
+      {tiles.map(t => (
+        <div key={t.label} style={{ gridColumn: t.hero && tiles.length % cols ? "span 2" : undefined }}
+          className={`flex flex-col justify-between gap-1 bg-surface py-3 ${width / cols < 168 ? "px-2.5" : "px-4"}`}>
+          <div className="flex min-h-5 items-center gap-1 text-[13px] text-fg-2">
+            {t.label}
+            {t.label === "TSFC" && <Help label="What is TSFC?">Thrust-specific fuel consumption, expressed as fuel mass per unit of thrust per second.</Help>}
+          </div>
+          <div className="flex min-h-9 flex-wrap items-baseline gap-x-1.5">
             {t.status ? (
-              <span className={cn("flex items-center gap-2 text-[17px]", t.status === "good" ? "text-good" : "text-bad")}>
-                <span className={cn("size-2 rounded-full", t.status === "good" ? "bg-good" : "bg-bad")} />
-                {t.value}
+              <span className={`flex items-center gap-2 self-center text-lg ${t.status === "good" ? "text-good" : "text-bad"}`}>
+                <span className="size-2 rounded-full bg-current" />{t.value}
               </span>
             ) : (
               <>
-                <span className="text-fg">{t.value}</span>
-                {t.unit && <span className="font-mono text-[11.5px] text-fg-3">{t.unit}</span>}
+                <span className={`font-medium leading-9 tracking-tight tabular-nums ${t.hero ? "text-[32px]" : "text-[24px]"}`}>{t.value}</span>
+                <span className="tabular text-xs text-fg-3">{t.unit}</span>
               </>
             )}
           </div>

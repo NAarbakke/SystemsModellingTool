@@ -24,3 +24,6 @@ class PropellantParameters:
     def rho_grain(self) -> float:
         """[kg/m3] grain density as mixed."""
         return 1 / ((self.f_oxidizer / self.rho_oxidizer) + (self.f_fuel / self.rho_fuel) + (self.f_binder / self.rho_binder))
+
+    def burn_rate(self, P_chamber) -> float:
+        return self.a_coeff * P_chamber**self.n_coeff
