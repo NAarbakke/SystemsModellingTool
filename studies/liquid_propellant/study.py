@@ -27,7 +27,7 @@ if engine.eps is not None:
     eps = engine.eps
     eps_note = "Area ratio: published."
 else:
-    c_star = RocketCEA(engine.fuel, engine.oxidiser).solve(engine.OF, engine.P_c, eps=10.0).c_star     # c* independent of eps
+    c_star = RocketCEA(engine.propellant).solve_chamber(engine.P_c).c_star
     eps = engine.eps_from_isp(c_star)
     eps_note = (r"Area ratio not published: estimated from $I_{sp,vac} - I_{sp,SL} = P_a\,\varepsilon\,c^*/(P_c\,g_0)$ "
                 r"with the ideal CEA $c^*$ at the published $O/F$.")
@@ -56,7 +56,7 @@ print(f"{'O/F':>6}{'Isp [s]':>10}{'Isp_vac [s]':>13}{'c* [m/s]':>10}{'T_c [K]':>
 _, sweep, _ = cases[0]
 for r in sweep.results[::8]:
     if r:
-        print(f"{r.OF:>6.2f}{r.Isp:>10.1f}{r.Isp_vac:>13.1f}{r.c_star:>10.1f}{r.T_c:>9.0f}")
+        print(f"{r.propellant.OF:>6.2f}{r.Isp:>10.1f}{r.Isp_vac:>13.1f}{r.c_star:>10.1f}{r.T_c:>9.0f}")
 
 PDF.parent.mkdir(parents=True, exist_ok=True)
 print(f"\nReport: {of_study_report(engine, cases, eps_note).build(PDF)}")

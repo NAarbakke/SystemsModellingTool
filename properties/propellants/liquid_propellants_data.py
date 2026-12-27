@@ -4,13 +4,12 @@ Cryogens are taken at their normal boiling point, which is the temperature CEA t
 """
 from dataclasses import dataclass
 
+from properties.propellants.propellant_reactant import PropellantReactant
+
 
 @dataclass(frozen=True)
-class LiquidPropellant:
-    name: str           # Common name
-    cea_name: str       # Species name in the NASA CEA thermo database (cea/data/thermo.lib)
-    T: float            # Injection temperature [K]
-    rho: float          # Liquid density at T [kg/m^3]
+class LiquidPropellant(PropellantReactant):
+    """T is the injection temperature, rho the liquid density at T."""
 
 
 #---- Oxidisers ----#

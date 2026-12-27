@@ -23,13 +23,13 @@ NAMES = {"equilibrium": "Shifting equilibrium", "frozen_chamber": "Frozen at cha
 
 def _series(study: OFStudy, sweep: OFSweep, key: str) -> list[float]:
     if key == "rho_Isp":
-        return [r.Isp * bulk_density(r.OF, study.fuel, study.oxidiser) if r else None for r in sweep.results]
+        return [r.Isp * bulk_density(r.propellant.OF, study.fuel, study.oxidiser) if r else None for r in sweep.results]
     return list(sweep.series(key))
 
 
 def _value(study: OFStudy, opt: OptimalOF, key: str) -> float:
     r = opt.result
-    return r.Isp * bulk_density(r.OF, study.fuel, study.oxidiser) if key == "rho_Isp" else getattr(r, key)
+    return r.Isp * bulk_density(r.propellant.OF, study.fuel, study.oxidiser) if key == "rho_Isp" else getattr(r, key)
 
 
 def of_curves(cases: list[tuple[OFStudy, OFSweep, OptimalOF]], OF_engine: float, engine: str) -> Figure:

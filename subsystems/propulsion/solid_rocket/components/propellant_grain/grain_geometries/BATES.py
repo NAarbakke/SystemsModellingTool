@@ -23,6 +23,6 @@ class BATES:
     def V_burned(self, r_burn):
         R = min(self.R_inner + r_burn, self.R_outer)
         L = max(self.L_initial - 2*r_burn, 0)
-        V_burned = np.pi * self.R_outer**2 * self.L_initial - np.pi * R**2 * L
+        V_burned = np.pi * self.R_outer**2 * self.L_initial - np.pi * R**2 * L  #check if right, claude says wrong
         return V_burned
         

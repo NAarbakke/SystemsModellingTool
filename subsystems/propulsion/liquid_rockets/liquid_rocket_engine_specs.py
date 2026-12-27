@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 from environment.constants import P_atm_0, g_0
 from properties.propellants.liquid_propellants_data import LiquidPropellant
+from subsystems.propulsion.liquid_rockets.liquid_propellant_parameters import LiquidPropellantParameters
 
 
 @dataclass(frozen=True)
@@ -19,6 +20,11 @@ class LiquidRocketEngineSpecs:
     Isp_vac: float          # Vacuum specific impulse [s]
     F_vac: float            # Vacuum thrust per chamber [N]
     eps: float | None = None    # Nozzle area ratio A_e/A_t [-], None if unpublished
+
+    @property
+    def propellant(self) -> LiquidPropellantParameters:
+        """The propellant pair at the published O/F."""
+        return LiquidPropellantParameters(self.fuel, self.oxidiser, self.OF)
 
     def eps_from_isp(self, c_star: float) -> float:
         """Area ratio implied by the published sea-level and vacuum Isp [-]:

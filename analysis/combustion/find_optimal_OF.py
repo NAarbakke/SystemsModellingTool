@@ -12,6 +12,7 @@ import numpy as np
 
 from analysis.combustion.cea.rocket_cea import RocketCEA, RocketCombustionResult
 from properties.propellants.liquid_propellants_data import LiquidPropellant
+from subsystems.propulsion.liquid_rockets.liquid_propellant_parameters import LiquidPropellantParameters
 
 
 def bulk_density(OF: float, fuel: LiquidPropellant, oxidiser: LiquidPropellant) -> float:
@@ -24,7 +25,7 @@ OBJECTIVES = {
     "Isp": ("Delivered specific impulse", "s", lambda r, study: r.Isp),
     "Isp_vac": ("Vacuum specific impulse", "s", lambda r, study: r.Isp_vac),
     "c_star": ("Characteristic velocity", "m/s", lambda r, study: r.c_star),
-    "rho_Isp": ("Density specific impulse", "kg s/m^3", lambda r, study: r.Isp * bulk_density(r.OF, study.fuel, study.oxidiser)),
+    "rho_Isp": ("Density specific impulse", "kg s/m^3", lambda r, study: r.Isp * bulk_density(r.propellant.OF, study.fuel, study.oxidiser)),
 }
 
 
@@ -47,7 +48,7 @@ class OptimalOF:
 
     @property
     def OF(self) -> float:
-        return self.result.OF
+        return self.result.propellant.OF
 
 
 class OFStudy:
@@ -64,10 +65,10 @@ class OFStudy:
         self.P_amb = P_amb
         self.chemistry = chemistry
         self.objective = objective
-        self.cea = RocketCEA(fuel, oxidiser)
 
     def evaluate(self, OF: float) -> RocketCombustionResult:
-        return self.cea.solve(OF, self.P_c, self.eps, self.P_amb, self.chemistry)
+        propellant = LiquidPropellantParameters(self.fuel, self.oxidiser, OF)
+        return RocketCEA(propellant).solve_nozzle(self.P_c, self.eps, self.P_amb, self.chemistry)
 
     def objective_value(self, result: RocketCombustionResult) -> float:
         return OBJECTIVES[self.objective][2](result, self)

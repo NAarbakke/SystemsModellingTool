@@ -1,3 +1,33 @@
+# Generic RocketCEA: one solver for solid and liquid propellants
+
+User (2026-12-27): make `rocket_cea.py` generic so it serves solid and liquid rockets. `RocketCEA` takes a
+PropellantParameters object (one class for solids, one for liquids); separate methods for chamber and nozzle.
+
+## Plan
+- [x] 1. `properties/propellants/`: `PropellantReactant` base (optional formula, M_w, h_f for species missing from the
+      CEA database); `LiquidPropellant` inherits from it; add `AP`, `AL`, `HTPB`
+- [x] 2. `PropellantParameters` base (`reactants`, `mass_fractions`); `SolidPropellantParameters` (the existing class,
+      with one `composition`); `LiquidPropellantParameters(fuel, oxidiser, OF)`
+- [x] 3. `rocket_cea.py`: `RocketCEA(propellant)` with `solve_chamber(P_c)` and `solve_nozzle(P_c, eps, P_amb, chemistry)`
+- [x] 4. Liquid callers: `find_optimal_OF.py`, `studies/liquid_propellant/`, `LiquidRocketEngineSpecs.propellant`
+- [x] 5. `zero_dimensional_model.py` uses `RocketCEA.solve_chamber`; class name in `solid_rocket_2.py`
+- [x] 6. Verify: liquid study output unchanged, solid chamber point, frozen/aluminium error, chamber pressure iteration
+
+## Review
+- Done 2026-12-27. Chamber conditions do not depend on eps or P_amb, so `solve_chamber` takes neither; CEA never uses P_amb.
+- Verified: old and new solver agree to 4e-8 on 4 liquid pairs x 3 chemistries; the liquid study prints identical output
+  and builds its PDF; 70/15/15 AP/Al/HTPB at 7 MPa gives T_c 3293 K, gamma 1.146, c* 1586 m/s.
+- `ZeroDimensionalModel` ran 20 steps with a stand-in grain and nozzle (P_c within 0.05 % of the closed-form steady
+  state). Not run with the real ones: `grain_geometry.py`, `BATES.py` and `solid_rocket_2.py` do not parse yet.
+- Limits: frozen chemistry fails for aluminised grains (clear error); two-phase flow losses are not included.
+- Aluminium density: `rho_Al = 2700` (solid metal) replaces the loose-powder value; compound `AL` renamed `Al`.
+
+## Still open
+- Tsirkon `propellant_parameters.py` passes `H2(L)`/`O2(L)`, MR = 5 to CEA (placeholder) for an AP/Al/HTPB grain.
+- About 20 ms per chamber solve and 4 solves per time step: tabulate against P_c if burn simulations get slow.
+
+---
+
 # Real air properties from CoolProp (GasModel and air_properties)
 
 User (2026-12-08): install CoolProp, use it where it helps; plan then implement items 1 and 2:

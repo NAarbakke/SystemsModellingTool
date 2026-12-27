@@ -1,5 +1,5 @@
 from tools.calculations.conversion_factors import in2m
-from properties.propellants.solid_propellant_compounds_data import rho_AP, rho_Al_powder, rho_HTPB_R45HTLO
+from properties.propellants.solid_propellant_compounds_data import rho_AP, rho_Al, rho_HTPB_R45HTLO
 
 ##################################### PROPELLANT TYPE DEPENDENT (play around with) ####################################################################################
 
@@ -27,7 +27,7 @@ def calc_grain_density(rho_oxidizer, rho_fuel, rho_binder, f_oxidizer, f_fuel, f
     return rho_grain
 
 
-rho_grain = calc_grain_density(rho_AP, rho_Al_powder, rho_HTPB_R45HTLO, f_oxidizer, f_fuel, f_binder)
+rho_grain = calc_grain_density(rho_AP, rho_Al, rho_HTPB_R45HTLO, f_oxidizer, f_fuel, f_binder)
 
 #or just define oxidizer, fuel, binder characteristics in a json file or something
 
