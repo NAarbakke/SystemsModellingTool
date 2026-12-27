@@ -3,6 +3,14 @@ can view stats in assembly view during playback of flight
 animated scenes to follow missile in air
 
 
+# To fix
+- [ ] `MotorState` mixes two times: `chamber` is at `t`, `grain` is at `t + dt` (`solid_rocket_2.py`, noted 2026-12-27).
+  - Cause: the grain is advanced before the motor state is recorded.
+  - Fix: evaluate, record, then advance, so the recorded `grain` is the one the chamber was solved from.
+  - Check: re-evaluating the chamber from a recorded `grain` gives the recorded `chamber`, within solver tolerance.
+  - Impact: small for small `dt`, since the offset is one time step.
+
+
 # Backlog (from U_SystemsModellingTool/documentation/todo.md)
 
 # Features
